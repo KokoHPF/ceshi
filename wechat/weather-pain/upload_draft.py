@@ -19,10 +19,10 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "一降温就关节疼，关节真的能预报天气吗？十余项研究告诉你答案"
+TITLE = "一降温就关节疼，关节真的能预报天气吗？"
 SHORT_TITLE = "一降温就关节疼，关节真的能预报天气吗？"
 AUTHOR = "骨科康复小黄"
-DIGEST = "两篇Meta分析结论相反、英国2658人手机打卡、155万人雨天就诊数据……天气到底会不会让关节更疼？哪种天气最可疑？冬天关节疼又该怎么练？"
+DIGEST = "门诊上常有人说，膝盖比天气预报还准。翻了十几项研究：天气和关节痛有关联，但没有想象中强；更可疑的是潮湿和刮风；天冷时，训练别停。"
 
 
 def call(url, data=None, headers=None):
