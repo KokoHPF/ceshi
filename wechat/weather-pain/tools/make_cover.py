@@ -1,61 +1,61 @@
 #!/usr/bin/env python3
-"""期刊风封面（与本号其他封面同一版式：中间米色版心 + 左右实景照片）。
-用法：python3 tools/make_cover.py <字体目录> <左图> <右图> <输出.jpg>"""
+"""杂志风封面：满版雨夜街景 + 暗角压暗 + 胶片颗粒 + 细内框，文字集中在中央正方形内（适配 1:1 裁切）。
+用法：python3 tools/make_cover.py <字体目录> <背景照片> <输出.jpg>"""
 import random
 import sys
-from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter, ImageEnhance
 
-FD, LEFT, RIGHT, OUT = sys.argv[1:5]
+FD, BGP, OUT = sys.argv[1:4]
 SE = lambda s, w='Bold': ImageFont.truetype(f'{FD}/NotoSerifSC-{w}.otf', int(s))
-S = lambda s, w='Medium': ImageFont.truetype(f'{FD}/NotoSansSC-{w}.otf', int(s))
+S = lambda s, w='Regular': ImageFont.truetype(f'{FD}/NotoSansSC-{w}.otf', int(s))
 
-W, H = 2560, 1088
-PW = 1180                     # 版心宽
-x0 = (W - PW) // 2; x1 = x0 + PW
-BRICK = (150, 52, 40); INK = (34, 34, 34); GREY = (96, 96, 96); CREAM = (250, 245, 236)
+W, H = 2700, 1149
+bg = ImageOps.fit(Image.open(BGP).convert('RGB'), (W, H), centering=(0.5, 0.45))
+bg = ImageEnhance.Color(bg).enhance(0.55)
+bg = ImageEnhance.Brightness(bg).enhance(0.62)
+# 冷色调
+tone = Image.new('RGB', (W, H), (18, 40, 52))
+bg = Image.blend(bg, tone, 0.28)
+# 中央压暗（径向）
+mask = Image.new('L', (W, H), 0)
+ImageDraw.Draw(mask).ellipse([W * 0.22, -H * 0.15, W * 0.78, H * 1.15], fill=200)
+mask = mask.filter(ImageFilter.GaussianBlur(160))
+bg = Image.composite(Image.new('RGB', (W, H), (8, 16, 22)), bg, mask)
+# 边缘暗角
+vig = Image.new('L', (W, H), 0)
+ImageDraw.Draw(vig).rectangle([0, 0, W, H], outline=255, width=1)
+vig = Image.new('L', (W, H), 255)
+ImageDraw.Draw(vig).ellipse([-W * 0.15, -H * 0.4, W * 1.15, H * 1.4], fill=0)
+vig = vig.filter(ImageFilter.GaussianBlur(220))
+bg = Image.composite(Image.new('RGB', (W, H), (0, 0, 0)), bg, vig.point(lambda v: int(v * 0.75)))
+# 胶片颗粒
+random.seed(3)
+g = Image.effect_noise((W, H), 28).filter(ImageFilter.GaussianBlur(0.7))
+bg = Image.blend(bg, Image.merge('RGB', (g, g, g)), 0.06)
 
-im = Image.new('RGB', (W, H), CREAM)
-for path, (a, b) in [(LEFT, (0, x0)), (RIGHT, (x1, W))]:
-    ph = ImageOps.fit(Image.open(path).convert('RGB'), (b - a, H), centering=(0.5, 0.5))
-    im.paste(ph, (a, 0))
-
-# 版心纸张颗粒
-random.seed(7)
-paper = Image.new('L', (PW, H), 0)
-pd = paper.load()
-for _ in range(PW * H // 9):
-    pd[random.randrange(PW), random.randrange(H)] = random.randint(0, 255)
-paper = paper.filter(ImageFilter.GaussianBlur(0.6))
-panel = Image.new('RGB', (PW, H), CREAM)
-dark = Image.new('RGB', (PW, H), (226, 216, 200))
-panel = Image.composite(dark, panel, paper.point(lambda v: int(v * 0.16)))
-im.paste(panel, (x0, 0))
-
-dr = ImageDraw.Draw(im)
-for x in (x0, x1 - 4):
-    dr.rectangle([x, 0, x + 3, H], fill=BRICK)
+dr = ImageDraw.Draw(bg)
+WHITE = (246, 242, 234); SOFT = (200, 208, 210); RED = (232, 96, 70)
+m = 46
+dr.rectangle([m, m, W - m, H - m], outline=(230, 230, 225), width=2)
 cx = W // 2
 
 
 def ct(y, t, f, c, sp=0):
-    if sp:
-        w = sum(dr.textlength(ch, font=f) for ch in t) + sp * (len(t) - 1)
-        x = cx - w / 2
-        for ch in t:
-            dr.text((x, y), ch, font=f, fill=c); x += dr.textlength(ch, font=f) + sp
-    else:
-        dr.text((cx, y), t, font=f, fill=c, anchor='ma')
+    w = sum(dr.textlength(ch, font=f) for ch in t) + sp * (len(t) - 1)
+    x = cx - w / 2
+    for ch in t:
+        dr.text((x, y), ch, font=f, fill=c); x += dr.textlength(ch, font=f) + sp
 
 
-ct(70, 'WEATHER  &  JOINT  PAIN', SE(72, 'Black'), BRICK)
-dr.line([cx - 420, 180, cx + 420, 180], fill=(205, 190, 170), width=2)
-ct(206, '骨科循证精读　·　十余项研究', S(40), (70, 70, 70), sp=6)
-ct(360, '一降温就关节疼', SE(150, 'Bold'), INK)
-ct(560, '关节真的能预报天气吗？', SE(96, 'Bold'), BRICK)
-dr.line([cx - 440, 730, cx + 440, 730], fill=(215, 202, 184), width=2)
-ct(762, '荟萃分析　·　手机打卡　·　冬季训练', S(42), (52, 82, 96), sp=4)
-ct(960, '骨科康复小黄', S(34, 'Regular'), GREY, sp=18)
+ct(150, 'JOINT PAIN  ×  WEATHER', SE(44, 'SemiBold'), SOFT, sp=10)
+dr.line([cx - 60, 238, cx + 60, 238], fill=RED, width=4)
+ct(330, '一降温', SE(190, 'Black'), WHITE, sp=14)
+ct(560, '就关节疼', SE(190, 'Black'), WHITE, sp=14)
+ct(820, '关节，真的能预报天气吗？', SE(66, 'SemiBold'), RED, sp=6)
+ct(960, '骨科康复小黄　·　循证精读', S(38), SOFT, sp=8)
+# 左右角标
+dr.text((m + 40, H - m - 70), '冬季特辑', font=S(32), fill=SOFT)
+dr.text((W - m - 40, H - m - 70), '十余项研究', font=S(32), fill=SOFT, anchor='ra')
 
-im = im.resize((1800, 766), Image.LANCZOS)
-im.save(OUT, quality=92)
+bg.resize((1800, 766), Image.LANCZOS).save(OUT, quality=93)
 print('cover ok')

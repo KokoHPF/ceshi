@@ -65,31 +65,25 @@ def toc(items):
             f'<p style="margin:0 0 4px;color:{TEAL};font-size:15px;font-weight:bold;">目录</p>{rows}</section>')
 
 
-# ---------- 实景照片（Wikimedia Commons，CC 授权；本号旧文已上传过的直接用 mmbiz 地址） ----------
+# ---------- 实景照片（ぱくたそ PAKUTASO 免费图库，1600px 原图缩至 1280px） ----------
+PK = "图源：ぱくたそ（PAKUTASO）。"
 PHOTOS = {
-    "street": ["https://mmbiz.qpic.cn/sz_mmbiz_jpg/5e8siau7oOniapymYDvib2k4ksgsXgacQ3o8af39Oe7YkrUPwWAgJ9DZCXE5r2qtzjE4bYHKxl1xGL3c1jwaXLeV5lW8yI7CJ7UlHlJcmzLefs/640?from=appmsg",
-               "入冬后的街道，阴天，路边还有残雪。很多人说，这样的日子膝盖最不舒服。图源：JIP，Wikimedia Commons。",
-               "入冬街道，JIP，CC BY-SA 4.0"],
-    "knee": ["images/ph_knee.jpg",
-             "膝骨关节炎的 X 线片，内侧关节间隙变窄。片子上的严重程度，和每天疼多少并不总是一致。{src}", None],
-    "walkers": ["https://mmbiz.qpic.cn/sz_mmbiz_jpg/5e8siau7oOnjhxgrKS7sedToQWO4DEWWBPgLwzvvl7Nt5sMgNgb8Izibk8xhw3ctsk0wj0nCqGia1mbAFLUibcYnT5kKAneWgRa3DhnialINpXMg/640?from=appmsg",
-                "路面结冰的冬日。天冷路滑，不少老人干脆不出门，活动量跟着往下掉。图源：Wilfredo Rodríguez，Wikimedia Commons。",
-                "冬季行人，Wilfredo Rodríguez，CC BY-SA 4.0"],
-    "bottle": ["images/ph_bottle.jpg", "热水袋。热敷能让人舒服一些，但改变不了关节本身。{src}", None],
-    "bike": ["images/ph_bike.jpg", "室内固定自行车。天冷不方便出门时，可以靠它保持每天的活动量。{src}", None],
+    "rain": "一下雨，街上全是伞。不少人说，这种天气膝盖最先知道。",
+    "gauge": "温湿度计。研究里看的不只是冷不冷，还有湿度、风速和气压。",
+    "knee": "同样是膝关节痛，有人一变天就难受，有人什么也感觉不到。",
+    "snow": "大雪天，老人推着助行车出门。天冷路滑，更多的人索性待在家里。",
+    "forecast": "说好的雨呢？天气预报都有失手的时候，何况膝盖。",
+    "bottle": "热水袋谁都爱，猫也不例外。热敷让人舒服，但改变不了关节本身。",
+    "exercise": "天冷不出门，在家也能练。动作和强度，最好先请医生或治疗师看一眼。",
 }
-_meta = HERE / "photos.json"
-for k, v in (json.loads(_meta.read_text(encoding="utf-8")) if _meta.exists() else {}).items():
-    PHOTOS[k][1] = PHOTOS[k][1].replace("{src}", v["cap"]); PHOTOS[k][2] = v["credit"]
 used_credits = []
 
 
 def photo(key):
-    src, cap, credit = PHOTOS[key]
-    if not credit or (src.startswith("images/") and not (HERE / src).exists()):
+    if not (HERE / f"images/ph_{key}.jpg").exists():
         return ""
-    used_credits.append(credit)
-    return fig(src, cap)
+    used_credits.append(key)
+    return fig(f"images/ph_{key}.jpg", PHOTOS[key] + PK)
 
 
 def chart(n, cap): return fig(f"images/img{n:02d}.jpg", f"图 {n}　{cap}")
@@ -101,13 +95,14 @@ TOC = ['有关联，但没有想象中强', '潮湿、刮风，比寒冷更可�
 parts = []
 A = parts.append
 
+A(p('有位老病号，七十出头，膝骨关节炎好些年了。去年冬天复诊，她一坐下就说：“明天要降温，你信不信？”'))
+A(p('我问她怎么知道。她拍拍膝盖：“它告诉我的。”'))
+A(p('第二天，真降温了。'))
+A(p('过了一个月她再来，我顺口问：“上回之后，又报准了几次？”她想了想，说准的多。停了一下又补一句：“不准的那几次……可能我也没在意。”'))
+A(p(f'这句“没在意”，正好是这篇想聊的事。说自己膝盖{b("比天气预报还准")}的人，每个冬天门诊上都能遇到好几位。疼是真疼。'
+    f'可到底是关节在“感应”天气，还是我们只记住了应验的那几次？我把近三十年的十几项研究翻了一遍，{wave("答案没有“是”或“不是”那么简单")}。'))
+A(photo("rain"))
 A(toc(TOC))
-A(box(None,
-      '每年一入冬，门诊上总有人说：“我这膝盖比天气预报还准，一降温、快下雨，它就开始疼。”<br><br>'
-      '这句话我听了很多年。疼是真疼，可到底是关节在“感应”天气，还是我们只记住了应验的那几次？'
-      f'这次把近三十年的十几项研究翻了一遍，想弄清三件事：{b("天气会不会让关节更疼？哪种天气最可疑？天冷时又该怎么办？")}',
-      "intro"))
-A(photo("street"))
 
 # 01
 A(h2('01', TOC[0]))
@@ -137,6 +132,7 @@ A(p(f'我的理解是：天气也许会让一部分人{b("平时疼得多一点"
 A(h2('02', TOC[1]))
 A(p('英国曼彻斯特大学有个项目，名字起得很好听，叫“多云，有可能疼痛”（Cloudy with a Chance of Pain）。'
     f'慢性疼痛患者每天用手机给疼痛打分，系统按定位自动匹配当地天气。1.3 万多人下载，{b("2658 人坚持得够久，进入分析")}，前后 15 个月。[4]'))
+A(photo("gauge"))
 A(chart(3, '由原文比值比换算成百分比。负值表示疼痛加重的几率下降。编者据文献 [4] 的数据绘制。'))
 A(p(f'跟疼痛加重有关的，是{tint("湿度高、风大、气压低")}。参与者事先最怀疑的冷和雨，在数据里反而不明显。[4]'))
 A(p(f'效应也不大。作者算过一个“最糟糕的日子”：9℃、湿度 88%、风速 9.5 米/秒、气压 988 百帕。'
@@ -191,12 +187,13 @@ A(p(f'2004 年一项大鼠实验，把气压降 20 毫米汞柱、温度降 7℃
 A(h3('天冷不想动'))
 A(p(f'欧洲六国 2439 名 65～85 岁老人的研究里，天气会影响户外活动时间；骨关节炎患者本来就动得少，每天活动时间中位数约 43 分钟，没有骨关节炎的约 51 分钟。[18]'
     f'{hl("冬天久坐、不出门、训练停了")}，第二天起床关节更僵，这一条在门诊上最常见。'))
-A(photo("walkers"))
+A(photo("snow"))
 A(box('“气压一降，关节就胀”？',
       '这是最常听到的解释，但目前没有足够的人体研究证实。各研究连方向都不一致：2023 年的荟萃分析是气压高更疼，英国手机研究却是气压低更疼。[2, 4]'))
 
 # 05
 A(h2('05', TOC[4]))
+A(photo("forecast"))
 A(p(f'1997 年澳大利亚一项 25 人的小研究里，92% 的关节炎患者认为天气影响症状，{b("48% 说自己能靠关节预报天气")}。[19]'))
 A(p('要说关节真能预报，至少得过这几关：'))
 A(box(None,
@@ -230,7 +227,7 @@ A(table('表 5　冬季室内训练举例', ['类别', '动作举例', '练什�
     ['平衡', '扶物重心转移、扶物单腿站', '站得稳'],
     ['有氧', '室内步行、固定自行车', '每天的活动量']], first=18))
 A(p('<span style="font-size:13.5px;color:#505e64;">动作只是举例，次数和强度需要按自己的情况调整，最好请医生或治疗师看过再定。</span>'))
-A(photo("bike"))
+A(photo("exercise"))
 A(h3('记 4～8 周日志，再下结论'))
 A(p(f'与其凭印象，不如{b("每天固定时间记一笔")}，连续 4～8 周，再看疼痛到底跟着天气走，还是跟着活动量、睡眠、心情走。下面这张表可以长按保存或打印。'))
 A(chart(8, '疼痛与天气记录表。编者设计。'))
@@ -274,11 +271,11 @@ refs = [
     'EULAR，2023｜髋、膝骨关节炎非药物核心管理建议',
 ]
 ref_html = "".join(f'[{i}] <span style="color:#46737c;text-decoration:underline;">{r}</span><br>' for i, r in enumerate(refs, 1))
-photo_html = "".join(f'<span style="color:#46737c;text-decoration:underline;">{c}</span><br>' for c in used_credits)
+photo_html = f'<span style="color:#46737c;text-decoration:underline;">文中实景照片 {len(used_credits)} 张，均来自日本免费图库 ぱくたそ（PAKUTASO）</span><br>'
 A('<section style="margin:36px 0 0;padding-top:14px;border-top:1px solid #e3e3e3;font-size:12px;color:#999;line-height:1.8;">'
   f'参考文献：<br>{ref_html}<br>'
   '版权说明：本文汇总已发表的观察研究和指南，不属于新开展的系统综述。八张图表均由编者根据文献公开数据重新绘制，未使用论文原图。'
-  '实景及影像照片仅做了排版尺寸调整，封面进行了裁切。<br><br>'
+  '开头的门诊对话是根据常见情形整理的示例。实景照片仅做了尺寸调整，封面照片做了裁切和调色。<br><br>'
   f'<strong>图片来源</strong><br>{photo_html}<br>'
   '本文仅供专业学习交流，不构成诊疗建议。</section>')
 
