@@ -73,6 +73,10 @@ def main():
             "title": TITLE if os.environ.get("WX_SET_TITLE") else old["title"], "author": old["author"], "digest": old["digest"], "content": content,
             "thumb_media_id": old["thumb_media_id"], "need_open_comment": 1, "only_fans_can_comment": 0,
         }
+        if os.environ.get("WX_NEW_COVER"):  # 同时换封面
+            article["thumb_media_id"] = upload(f"{API}/material/add_material?access_token={token}&type=image",
+                                               HERE / "images" / "cover.jpg")["media_id"]
+            print("新封面已上传")
         call(f"{API}/draft/update?access_token={token}",
              json.dumps({"media_id": draft_id, "index": 0, "articles": article}, ensure_ascii=False).encode("utf-8"),
              {"Content-Type": "application/json; charset=utf-8"})
