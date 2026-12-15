@@ -12,7 +12,7 @@ P = lambda x: Image.open(os.path.join(WORK, f'{x}.jpg')).convert('RGB')
 d = Deck(series='骨质疏松运动', source='Kemmler 等 · BMC Endocrine Disorders 2026;26:98', fonts_dir=FONTS)
 d.cover(['2026 运动预防骨折指南', '45 条推荐一次看懂'], kicker='BMC Endocrine Disorders 2026 · DVO 实践指南',
         subtitle='练骨头、防跌倒、摔得安全，分别怎么练',
-        photos=[(P('dumbbell'), '练骨头'), (P('taichi'), '防跌倒')],
+        photos=[(P('us_strength'), '练骨头'), (P('us_taichi'), '防跌倒')],
         banner='学习笔记 · CC BY-NC-ND 4.0 · 仅供学习交流，如有侵权请联系删除')
 d.text('先说结论', '原文摘要', [
     ('box', '练骨头', '要有**高负荷幅度和高负荷速率**的阶段：冲击类负重运动 + 动态力量 / 爆发力训练', 'navy'),
@@ -96,5 +96,5 @@ d.text('读原文时注意', '编者核对', [
     ('box', '分级写法不统一', '方法部分写证据分 Ia–V、推荐分 A/B/0；但推荐条目多写成“Grade A/B/C”，推荐 11 又写“Ia”', 'yellow'),
     ('box', '水中运动', '推荐 9 是 **A 级强推荐**，解释里却说陆上效果更大、主要适合功能差或关节不好的人', 'accent'),
     ('box', '全身振动', '防跌倒的推荐 32 为 **A 级**，解释部分只称“有条件时可作省时的补充”，措辞比推荐等级保守', 'navy'),
-    ('box', '说明', '原文 CC BY-NC-ND 4.0：图未改动、仅裁切；封面照片来自 ぱくたそ（PAKUTASO）；仅供学习交流，如有侵权请联系删除。具体训练请在医生或治疗师指导下进行', 'teal')])
+    ('box', '说明', '原文 CC BY-NC-ND 4.0：图未改动、仅裁切；封面照片来自美国国防部 DVIDS 图库（美国政府作品，公有领域）；仅供学习交流，如有侵权请联系删除。具体训练请在医生或治疗师指导下进行', 'teal')])
 d.save(OUT)
