@@ -12,7 +12,7 @@ P = lambda x: Image.open(os.path.join(WORK, f'{x}.jpg')).convert('RGB')
 d = Deck(series='骨质疏松运动', source='Kemmler 等 · BMC Endocrine Disorders 2026;26:98', fonts_dir=FONTS)
 d.cover(['2026 运动预防骨折指南', '45 条推荐一次看懂'], kicker='BMC Endocrine Disorders 2026 · DVO 实践指南',
         subtitle='练骨头、防跌倒、摔得安全，分别怎么练',
-        photos=[(P('walk'), '练骨头'), (P('snow'), '防跌倒')],
+        photos=[(P('dumbbell'), '练骨头'), (P('taichi'), '防跌倒')],
         banner='学习笔记 · CC BY-NC-ND 4.0 · 仅供学习交流，如有侵权请联系删除')
 d.text('先说结论', '原文摘要', [
     ('box', '练骨头', '要有**高负荷幅度和高负荷速率**的阶段：冲击类负重运动 + 动态力量 / 爆发力训练', 'navy'),
