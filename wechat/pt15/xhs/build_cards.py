@@ -10,7 +10,7 @@ WORK, FONTS, OUT = sys.argv[1:4]
 P = lambda x: Image.open(os.path.join(WORK, f'{x}.jpg')).convert('RGB')
 
 d = Deck(series='骨质疏松运动', source='Kemmler 等 · BMC Endocrine Disorders 2026;26:98', fonts_dir=FONTS)
-d.cover(['运动防骨折', '德语区 45 条推荐'], kicker='BMC Endocrine Disorders 2026 · DVO 实践指南',
+d.cover(['2026 运动预防骨折指南', '45 条推荐一次看懂'], kicker='BMC Endocrine Disorders 2026 · DVO 实践指南',
         subtitle='练骨头、防跌倒、摔得安全，分别怎么练',
         photos=[(P('walk'), '练骨头'), (P('snow'), '防跌倒')],
         banner='学习笔记 · CC BY-NC-ND 4.0 · 仅供学习交流，如有侵权请联系删除')
