@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "常见肌肉问题手法处理⑨｜体态评估·正面"
+TITLE = "手法处理⑨｜体态正面看：高低胯、O型腿"
 
 CONTENT = """门诊里常听人说：照镜子总觉得一边肩高一边肩低，裤腿一长一短；膝盖往里扣，走路脚尖朝外；站久了总是不自觉把重心压在一条腿上。这些站姿里的小偏差，往往是找肌肉问题的头一条线索。
 

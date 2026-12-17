@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "常见肌肉问题手法处理⑪｜体态评估·侧面"
+TITLE = "手法处理⑪｜体态侧面看：骨盆前倾"
 
 CONTENT = """门诊里常听人说：站着总觉得腰往前挺、肚子往前凸；膝盖往后顶着站才舒服；久坐尾骨隐隐作痛；脚底一踩全平，走久了脚心发酸。从侧面看一眼，很多问题就有了方向。
 

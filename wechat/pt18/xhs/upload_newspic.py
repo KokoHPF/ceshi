@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "常见肌肉问题手法处理②｜腘绳肌、股四头肌"
+TITLE = "手法处理②｜大腿后侧紧、拉伤、抽筋"
 
 CONTENT = """门诊里常听人说：跑着跑着大腿后面一紧，第二天走路都疼。也有久坐的上班族，大腿后侧总是绷着，弯腰够不着脚尖。还有人半夜腿抽筋，疼醒好几回。
 

@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "常见肌肉问题手法处理⑫｜怎么判断有没有效"
+TITLE = "手法处理⑫｜做完有没有用，怎么测"
 
 CONTENT = """门诊里常听人说：推揉完觉得松快了不少，可过两天又回到老样子；拉伸做了一个月，也说不清到底有没有进步。有没有效，靠感觉不够，得先定目标、再选对测量。
 

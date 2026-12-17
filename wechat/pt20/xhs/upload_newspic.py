@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "常见肌肉问题手法处理④｜膝关节"
+TITLE = "手法处理④｜膝骨关节炎、跑步膝"
 
 CONTENT = """门诊里常听人说：膝盖一上下楼就疼，拍片说是骨关节炎，心里一下就慌了。也有跑步的人膝盖外侧一跑就疼，还有人站着膝盖往后顶、坐着腿伸不直，或者从小就是 O 型腿、X 型腿。
 
