@@ -8,6 +8,7 @@ WORK, FONTS, OUT = sys.argv[1:4]
 os.makedirs(OUT, exist_ok=True)
 CARDS = []
 CR_VAT = 'Int J Colorectal Dis 2024;39:20 · CC BY'
+CR_WB = 'Front Endocrinol 2018;9:728 · CC BY'
 CR_US = 'PLoS One 2020;15:e0231044 · CC BY'
 CITE = ('中国医师协会内分泌代谢科医师分会肥胖学组, 等. 肥胖相关合并症临床诊疗指南（2026 版）. '
         '中华医学杂志, 2026, 106(44): 4852-4882. DOI: 10.3760/cma.j.cn112137-20260819-02029')
@@ -78,7 +79,7 @@ CARDS.append(('cover', f'''
     <div><b>200<small>余种</small></b><span>肥胖相关合并症</span></div>
     <div><b>90<small>%</small></b><span>肥胖症患者至少合并 1 种器官功能障碍或相关疾病</span></div>
   </div>
-  <figure class="cv-fig"><img src="{img('vat')}"><figcaption><i class="sw" style="background:#c0392b"></i>内脏脂肪　<i class="sw" style="background:#4a9fc4"></i>皮下脂肪<br><small>腹部 MRI 横断面 · {CR_VAT}</small></figcaption></figure>
+  <figure class="cv-fig"><img src="{img('wb')}"><figcaption><i class="sw" style="background:#e0475f"></i>内脏脂肪　<i class="sw" style="background:#4fb8de"></i>皮下脂肪　<i class="sw" style="background:#3fb8a0"></i>肌肉<br><small>全身 MRI 冠状面 · {CR_WB}</small></figcaption></figure>
 </div>
 <div class="cv-tags"><span>心血管</span><span>脂肪肝</span><span>2 型糖尿病</span><span>睡眠呼吸暂停</span><span>骨关节炎</span><span>多囊卵巢</span><span>高尿酸 / 痛风</span><span>胃食管反流</span></div>
 <div class="cv-foot">{CITE} · 非原文转载，仅供交流参考，如有侵权请联系删除</div>'''))
@@ -505,18 +506,18 @@ b.u,.u{background:linear-gradient(transparent 62%,rgba(163,18,42,.22) 62%)}
 .cv-t .cv-y{font-size:.62em;letter-spacing:-1px;color:var(--m)}
 .cv-t em{font-style:normal;color:#fff;background:var(--c);padding:0 18px;margin-left:12px;font-size:.62em;letter-spacing:2px;vertical-align:8px}
 .cv-dek{margin:26px 64px 0;font-family:R;font-size:30px;line-height:1.55;color:#3d3830;border-left:6px solid var(--c);padding-left:20px}
-.cv-body{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;margin:40px 64px 0}
+.cv-body{display:grid;grid-template-columns:1fr 410px;gap:40px;margin:36px 64px 0}
 .cv-st{display:flex;flex-direction:column;border-top:2px solid var(--k)}
 .cv-st div{padding:14px 0;border-bottom:1px solid var(--l)}
 .cv-st b{display:block;font-family:R;font-weight:900;font-size:68px;line-height:1;color:var(--c);letter-spacing:-2px}
 .cv-st b small{font-size:28px;color:var(--k);letter-spacing:0;margin-left:6px}
 .cv-st span{font-size:21px;color:var(--m);display:block;margin-top:6px;line-height:1.4}
-.cv-fig img{width:100%;height:440px;object-fit:cover;display:block;border:2px solid var(--k)}
-.cv-fig figcaption{font-size:20px;margin-top:10px;line-height:1.5}
-.cv-fig small{font-size:15px;color:var(--m)}
+.cv-fig img{width:100%;height:560px;object-fit:cover;object-position:50% 0%;display:block;background:#000}
+.cv-fig figcaption{font-size:19px;margin-top:10px;line-height:1.5}
+.cv-fig small{font-size:14px;white-space:nowrap;color:var(--m)}
 .sw{display:inline-block;width:18px;height:18px;vertical-align:-2px;margin-right:6px}
-.cv-tags{position:absolute;left:64px;right:64px;bottom:100px;display:flex;justify-content:space-between}
-.cv-tags span{border:1.5px solid var(--k);padding:4px 9px;font-size:18px;font-weight:700}
+.cv-tags{position:absolute;left:64px;width:500px;bottom:110px;display:flex;flex-wrap:wrap;gap:10px}
+.cv-tags span{border:1.5px solid var(--k);padding:4px 12px;font-size:19px;font-weight:700}
 .cv-foot{position:absolute;left:64px;right:64px;bottom:28px;font-size:14.5px;color:var(--m);line-height:1.45;border-top:1.5px solid var(--k);padding-top:9px}
 '''.replace('{FONTS}', FONTS)
 total = len(CARDS)
