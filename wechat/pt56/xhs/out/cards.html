@@ -1,0 +1,275 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:S;src:url(file:///tmp/xhs/fonts/NotoSansSC-Regular.otf);font-weight:400}
+@font-face{font-family:S;src:url(file:///tmp/xhs/fonts/NotoSansSC-Medium.otf);font-weight:500}
+@font-face{font-family:S;src:url(file:///tmp/xhs/fonts/NotoSansSC-Bold.otf);font-weight:700}
+@font-face{font-family:S;src:url(file:///tmp/xhs/fonts/NotoSansSC-Black.otf);font-weight:900}
+@font-face{font-family:K;src:url(file:///tmp/xhs/fonts/ZCOOLKuaiLe-Regular.ttf)}
+:root{--ink:#23201c;--tom:#ff5a3c;--sun:#ffc93c;--mint:#2fbf95;--sky:#4a7cff;--pink:#ff9eb5;--paper:#fbf6ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:S,sans-serif;color:var(--ink)}
+.card{width:1080px;height:1440px;background-color:var(--paper);
+ background-image:linear-gradient(rgba(74,124,255,.09) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(74,124,255,.09) 1.5px,transparent 1.5px);
+ background-size:44px 44px;background-position:-2px -2px;
+ display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:calc(27px*var(--fs,1));line-height:1.55;--fs:1}
+.top{display:flex;align-items:center;gap:16px;margin:46px 64px 0;flex:none}
+.chip{font-family:K;font-size:34px;line-height:1;background:var(--c);color:var(--ink);border:3.5px solid var(--ink);border-radius:50%;width:76px;height:76px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--ink)}
+.sec{font-weight:700;font-size:23px;letter-spacing:1px;border-bottom:4px solid var(--ink);padding-bottom:2px}
+.pg{margin-left:auto;font-family:K;font-size:30px;color:#9a8f7e}
+.h1{margin:22px 64px 0;font-family:K;font-weight:400;font-size:74px;line-height:1.18;flex:none}
+mark{background:none;position:relative;color:inherit;z-index:0;white-space:nowrap}
+mark::before{content:"";position:absolute;left:-6px;right:-6px;bottom:4%;height:44%;background:var(--sun);z-index:-1;transform:rotate(-1.5deg);border-radius:4px 10px 6px 12px}
+.dek{margin:14px 64px 0;font-size:27px;color:#5b5348;line-height:1.5;flex:none}
+main{flex:1;display:flex;flex-direction:column;gap:18px;padding:26px 64px 0;min-height:0}
+footer{font-size:14.5px;color:#8b8172;margin:12px 64px 26px;border-top:2.5px dashed #b9ae9b;padding-top:9px;line-height:1.45;flex:none}
+.src{font-size:.66em;color:#8b8172;margin-top:-10px}
+.hand{font-family:K;font-size:1.25em;line-height:1.5}.hand b{font-weight:400;color:var(--tom)}
+.hand.big{font-size:1.6em;text-align:center}
+/* rec */
+.recs{display:flex;flex-direction:column;gap:12px}
+.rec{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 20px 14px 14px;box-shadow:5px 5px 0 var(--ink)}
+.stamp{width:84px;height:84px;border-radius:50%;background:var(--c);border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:K;font-size:40px;line-height:.95;transform:rotate(-6deg)}
+.stamp small{font-family:S;font-size:14px;font-weight:700;letter-spacing:1px;margin-bottom:2px}
+.rt p{line-height:1.5}
+.rt b{background:linear-gradient(transparent 60%,rgba(255,201,60,.7) 60%)}
+.gd{display:inline-block;margin-top:6px;font-size:.66em;font-weight:900;border:2.5px solid var(--ink);border-radius:20px;padding:0 12px;background:var(--paper)}
+.gd i{font-style:normal;font-weight:400;margin-left:8px;color:#6b6152}
+/* notes */
+.note{position:relative;background:var(--bg);border:3px solid var(--ink);border-radius:6px 16px 8px 14px;padding:16px 18px 14px;transform:rotate(var(--rot));font-size:.9em;line-height:1.5}
+.note h4{font-family:K;font-weight:400;font-size:1.3em;line-height:1.2;margin-bottom:6px}
+.note b{background:rgba(255,255,255,.6);padding:0 3px}
+.note.lt{background:#fff;font-size:.82em}
+.tape{position:absolute;top:-16px;left:50%;width:110px;height:30px;margin-left:-55px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 8px,rgba(255,255,255,.25) 8px 16px),rgba(74,124,255,.35);transform:rotate(var(--r));border-left:2px dashed rgba(0,0,0,.08);border-right:2px dashed rgba(0,0,0,.08)}
+.cols{display:grid;gap:22px}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:1fr 1fr 1fr}
+.cols>div{display:flex;flex-direction:column}.cols>div>.note{flex:1}
+.cols.pl{grid-template-columns:380px 1fr;align-items:center}
+/* bubbles */
+.bubs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
+.bub{background:var(--c);border:3px solid var(--ink);border-radius:50% 46% 52% 44%/44% 52% 46% 54%;padding:20px 12px 18px;text-align:center}
+.bub b{display:block;font-family:K;font-weight:400;font-size:2.1em;line-height:1}
+.bub span{display:block;font-size:.66em;line-height:1.35;margin-top:6px}
+.cols.pl .bubs{grid-auto-flow:row}
+.cols.pl .bub{border-radius:40px;padding:12px 18px;display:flex;align-items:center;gap:16px;text-align:left}
+.cols.pl .bub b{font-size:1.8em;flex:none}.cols.pl .bub span{margin:0;font-size:.8em}
+/* svgs */
+.dood{width:100%;height:auto;overflow:visible}
+.plate{width:380px;height:380px}
+/* gauges */
+.gauges{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.gtt{font-family:K;font-size:1.2em}
+.gz{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center}
+.gz>span{font-weight:900}
+.gbar{display:flex;height:50px;border:3px solid var(--ink);border-radius:26px;overflow:hidden}
+.gbar i{display:flex;align-items:center;justify-content:center;font-style:normal;border-right:2.5px solid var(--ink)}
+.gbar i:last-child{border-right:0}
+.gbar b{font-size:.68em;white-space:nowrap}
+/* lanes */
+.lanes{display:flex;flex-direction:column;gap:10px}
+.lanes div{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center;background:#fff;border:3px solid var(--ink);border-left:18px solid var(--c);border-radius:10px;padding:10px 16px;font-size:.88em;line-height:1.45}
+.lanes b{font-family:K;font-weight:400;font-size:1.3em}
+.lanes em{font-style:normal;font-weight:900;background:var(--c);padding:0 6px;border-radius:4px}
+/* hbars */
+.hbs{display:flex;flex-direction:column;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 22px}
+.hb{display:grid;grid-template-columns:200px 1fr 170px;gap:14px;align-items:center}
+.hb span{font-weight:700}
+.hb div{height:34px;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--paper)}
+.hb i{display:block;height:100%;border-right:2.5px solid var(--ink)}
+.hb b{font-family:K;font-weight:400;font-size:1.25em;white-space:nowrap}
+/* mech */
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mc{background:var(--c);border:3px solid var(--ink);border-radius:20px;padding:18px 20px;transform:rotate(var(--rot));box-shadow:5px 5px 0 var(--ink)}
+.mc em{font-style:normal;font-size:1.6em;display:block;line-height:1.1}
+.mc b{display:block;font-family:K;font-weight:400;font-size:1.35em;margin:6px 0 4px;line-height:1.2}
+.mc span{font-size:.84em;line-height:1.45;display:block}
+/* checklist */
+.ck{list-style:none;display:flex;flex-direction:column;gap:4px}
+.ck li{padding-left:36px;position:relative;line-height:1.4}
+.ck li::before{content:"✓";position:absolute;left:0;top:-2px;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:6px;background:#fff;font-weight:900;font-size:20px;line-height:22px;text-align:center;color:var(--tom)}
+/* week / cal */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:end;height:min(var(--fh,260px),300px);background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 16px 10px}
+.week div{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:6px}
+.week i{width:70%;background:var(--sky);border:2.5px solid var(--ink);border-radius:10px 10px 4px 4px}
+.week b{font-family:K;font-weight:400;order:3}.week span{font-size:.62em;white-space:nowrap;order:1}
+.week div:nth-child(3) i,.week div:nth-child(5) i{background:var(--tom)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cal div{background:#fff;border:3px solid var(--ink);border-radius:14px;height:min(var(--fh,150px),180px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.6em;gap:4px}
+.cal b{font-family:K;font-weight:400;font-size:.8em}
+.cal .off{background:repeating-linear-gradient(-45deg,#fff 0 10px,#f0e9da 10px 20px)}
+/* ladder */
+.ladder{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+.ladder div{background:var(--c);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;position:relative}
+.ladder div:nth-child(1){min-height:150px}.ladder div:nth-child(2){min-height:190px}.ladder div:nth-child(3){min-height:230px}
+.ladder em{font-style:normal;font-family:K;font-size:2em;line-height:1;display:block}
+.ladder b{display:block;font-size:.9em;line-height:1.35;margin-top:4px}
+.ladder span{font-size:.7em;display:block;margin-top:4px}
+/* GI */
+.gi{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gi div{background:#fff;border:3px solid var(--ink);border-top:14px solid var(--c);border-radius:14px;padding:12px 16px}
+.gi em{font-style:normal;font-size:1.4em;margin-right:8px}
+.gi b{font-family:K;font-weight:400;font-size:1.3em}
+.gi p{font-size:.82em;line-height:1.45;margin-top:4px}
+.gi small{display:block;font-size:.7em;color:#6b6152;margin-top:6px;line-height:1.4;border-top:2px dashed #d9cfbd;padding-top:6px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:12px}
+.chat div{max-width:80%;border:3px solid var(--ink);border-radius:26px;padding:12px 22px;font-family:K;font-size:1.15em;line-height:1.4}
+.chat .q{background:#fff;border-bottom-left-radius:4px}
+.chat .a{background:var(--mint);align-self:flex-end;border-bottom-right-radius:4px}
+.psy{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.psy div{background:var(--c);border:3px solid var(--ink);border-radius:16px;padding:14px 16px;transform:rotate(var(--rot))}
+.psy b{font-family:K;font-weight:400;font-size:1.8em;line-height:1}
+.psy small{display:block;font-size:.66em;font-weight:700;margin:2px 0 6px}
+.psy p{font-size:.76em;line-height:1.45}
+/* team */
+.team{position:relative;height:min(var(--fh,300px),330px);background:#fff;border:3px solid var(--ink);border-radius:20px}
+.team .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);background:var(--sun);border:3.5px solid var(--ink);border-radius:50%;width:290px;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:K;font-size:1.25em;box-shadow:5px 5px 0 var(--ink)}
+.team .hub small{font-family:S;font-size:.55em;font-weight:700}
+.team span{position:absolute;left:calc(50% + 40% * cos(var(--i) * 51.4deg - 90deg));top:calc(50% + 38% * sin(var(--i) * 51.4deg - 90deg));transform:translate(-50%,-50%);background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:2px 14px;font-weight:700;font-size:.8em;white-space:nowrap}
+.dig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dig div{background:var(--c);border:3px solid var(--ink);border-radius:14px;padding:10px 12px;text-align:center}
+.dig em{font-style:normal;font-size:1.5em;display:block}.dig b{font-size:.74em;line-height:1.3;display:block}
+/* risk */
+.risk{display:flex;flex-direction:column;gap:12px}
+.risk>div{background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:230px 1fr}
+.rh{background:var(--c);border-right:3px solid var(--ink);padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.rh b{font-family:K;font-weight:400;font-size:1.5em;line-height:1.1}.rh span{font-weight:900;font-size:.86em}
+.risk ul{list-style:none;padding:10px 16px;font-size:.8em;line-height:1.45}
+.risk li::before{content:"· ";font-weight:900}
+/* mods */
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mods div{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 12px 10px;border-bottom:10px solid var(--c)}
+.mods em{font-style:normal;font-size:1.5em;display:block;line-height:1.1}
+.mods b{display:block;font-family:K;font-weight:400;font-size:1.05em;line-height:1.25;margin-top:4px}
+.mods span{font-size:.66em;color:#6b6152;line-height:1.35;display:block;margin-top:2px}
+/* tips */
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.tips div{background:var(--c);border:3px solid var(--ink);border-radius:8px 18px 10px 16px;padding:14px 16px;display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;transform:rotate(var(--rot));box-shadow:4px 4px 0 var(--ink)}
+.tips b{font-family:K;font-weight:400;font-size:2.4em;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:50%;width:70px;height:70px;display:flex;align-items:center;justify-content:center}
+.tips span{font-size:.84em;line-height:1.4}
+/* cover */
+.cover{padding:0}
+.cv-top{display:flex;justify-content:space-between;margin:46px 64px 0;font-weight:700;font-size:22px;border-bottom:4px solid var(--ink);padding-bottom:10px}
+.cv-st{position:absolute;right:70px;top:130px;width:190px;height:190px;border-radius:50%;background:var(--tom);border:4px solid var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:28px;transform:rotate(12deg);box-shadow:6px 6px 0 var(--ink)}
+.cv-st b{font-family:K;font-weight:400;font-size:96px;line-height:.9}
+.cv-t{margin:44px 64px 0;font-family:K;font-weight:400;font-size:88px;line-height:1.16;position:relative}
+.cv-t small{font-size:.6em}
+.cv-jd{display:inline-block;margin-left:18px;background:var(--sun);border:4px solid var(--ink);border-radius:14px;padding:0 22px;font-size:.66em;transform:rotate(-5deg);box-shadow:5px 5px 0 var(--ink);vertical-align:10px}
+.cv-sub{margin:34px 64px 0;font-size:33px;line-height:1.55;font-weight:500;max-width:560px}
+.cv-yoyo{position:absolute;right:40px;top:600px;width:400px}
+.cv-diary{position:absolute;left:64px;top:820px;width:500px;background:#fff;border:3.5px solid var(--ink);border-radius:8px 18px 10px 16px;padding:22px 22px 14px;transform:rotate(-2.5deg);box-shadow:6px 6px 0 var(--ink)}
+.cv-diary b{font-family:K;font-weight:400;font-size:34px;display:block;margin-bottom:6px}
+.yoyo{width:100%;height:auto;overflow:visible}
+.cv-tags{position:absolute;left:64px;right:64px;bottom:104px;display:flex;flex-wrap:wrap;gap:14px}
+.cv-tags span{background:var(--c);border:3px solid var(--ink);border-radius:30px;padding:6px 22px;font-weight:900;font-size:24px}
+.cv-foot{position:absolute;left:64px;right:64px;bottom:26px;font-size:14.5px;color:#8b8172;line-height:1.45;border-top:2.5px dashed #b9ae9b;padding-top:9px}
+</style></head><body><section class="card cover">
+<div class="cv-top"><span>共识解读</span><span>中华糖尿病杂志 · 2026 年 11 月</span></div>
+<div class="cv-st"><b>20</b>条推荐</div>
+<h1 class="cv-t">成人肥胖反弹预防<br>与长期体重维持<br>管理专家共识<br><small>（2026 版）</small><span class="cv-jd">解读</span></h1>
+<p class="cv-sub">减下去不算赢，<mark>守得住</mark>才算数。<br>反弹怎么判、为什么会弹、<br>停药后怎么办，一次讲清楚。</p>
+<div class="cv-yoyo"><svg viewBox="0 0 460 620" class="yoyo"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)">
+<path d="M230 0 C226 80 236 160 230 250" stroke="#23201c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="230" cy="350" r="112" fill="#ff5a3c" stroke="#23201c" stroke-width="7"/>
+<circle cx="230" cy="350" r="70" fill="none" stroke="#23201c" stroke-width="5" stroke-dasharray="14 12"/>
+<circle cx="230" cy="350" r="20" fill="#ffc93c" stroke="#23201c" stroke-width="5"/>
+<path d="M60 250 q-22 60 0 120" stroke="#23201c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M40 230 q-34 80 0 160" stroke="#23201c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M400 250 q22 60 0 120" stroke="#23201c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M420 230 q34 80 0 160" stroke="#23201c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<text x="230" y="520" text-anchor="middle" font-family="K" font-size="44" fill="#23201c">↓ 减 ↑ 胖 ↓ 减 ↑ 胖</text>
+<text x="230" y="590" text-anchor="middle" font-family="K" font-size="34" fill="#ff5a3c">“溜溜球效应”</text></g></svg></div>
+<div class="cv-diary"><i class="tape" style="--r:-6deg"></i><b>我的体重日记</b><svg viewBox="0 0 460 250" class="dood"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)">
+<line x1="20" y1="220" x2="450" y2="220" stroke="#23201c" stroke-width="3"/>
+<polyline points="30,40 80,70 120,95 160,130 200,165 240,185 280,170 320,140 360,110 400,80 440,55" fill="none" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240" cy="185" r="10" fill="#ffc93c" stroke="#23201c" stroke-width="4"/>
+<text x="210" y="240" font-family="K" font-size="24" fill="#23201c">谷底</text>
+<text x="290" y="40" font-family="K" font-size="30" fill="#ff5a3c">又弹回来了？！</text></g></svg></div>
+<div class="cv-tags"><span style="--c:#ffc93c">反弹判定</span><span style="--c:#2fbf95">吃 · 动 · 称</span><span style="--c:#ff9eb5">药物维持</span><span style="--c:#4a7cff">心理支持</span><span style="--c:#ffc93c">分级随访</span></div>
+<div class="cv-foot">中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</div></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">00</span><span class="sec">为什么需要这份共识</span><span class="pg">P.02</span></div>
+<h1 class="h1">减重容易，<br><mark>不反弹</mark>才是难题</h1><p class="dek">无论用哪种方式减重，停下来以后都面临较高的反弹风险</p>
+<main><div class="bubs"><div class="bub" style="--c:#ffc93c"><b>56.9%</b><span>我国成人超重 + 肥胖患病率（2023）</span></div><div class="bub" style="--c:#ff9eb5"><b>70.5%</b><span>若无有效干预，2030 年的估计值</span></div><div class="bub" style="--c:#2fbf95"><b>20</b><span>个关键临床问题 → 20 条推荐</span></div></div><svg viewBox="0 0 900 300" class="dood"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)">
+<path d="M40 70 C160 70 180 230 300 230 C420 230 420 70 540 70 C660 70 660 230 780 230" stroke="#ff5a3c" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M780 230 l40 -20 M780 230 l30 34" stroke="#ff5a3c" stroke-width="9" stroke-linecap="round"/>
+<text x="170" y="40" font-family="K" font-size="38" fill="#23201c">减重</text>
+<text x="320" y="282" font-family="K" font-size="38" fill="#23201c">反弹</text>
+<text x="490" y="40" font-family="K" font-size="38" fill="#23201c">再减重</text>
+<text x="640" y="282" font-family="K" font-size="38" fill="#23201c">再反弹…</text></g></svg><div class="cols c3 "><div><div class="note " style="--bg:#ffc93c;--rot:-1.2deg"><i class="tape" style="--r:-0.40000000000000036deg"></i><h4>身体上</h4>血压、血脂、胰岛素抵抗回到原点，前期的心血管保护部分或全部丢失。</div></div><div><div class="note " style="--bg:#ff9eb5;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>心理上</h4>挫败感、自我否定、羞耻感，可能诱发焦虑抑郁，甚至放弃后续管理。</div></div><div><div class="note " style="--bg:#2fbf95;--rot:-0.8deg"><i class="tape" style="--r:-1.5999999999999996deg"></i><h4>脂肪里</h4>表观遗传留下“脂肪细胞记忆”，下一次更容易胖回去。</div></div></div><p class="hand">所以这份共识把目标从“短期掉秤”，改成了“<b>长期稳住 + 代谢持续获益</b>”。</p></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">01</span><span class="sec">推荐 1 · 什么才算“反弹”</span><span class="pg">P.03</span></div>
+<h1 class="h1">胖回来多少，<br>才算<mark>反弹</mark>？</h1><p class="dek">看的是“回升的体重占已减体重的比例”，不是某一天秤上的数字</p>
+<main><div class="note lt" style="--bg:#4a7cff;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>先排除“假反弹”</h4>每天 <b>1~2 kg</b> 的波动多半是水分、糖原、肠道内容物，不算数。谷底体重取<b>连续 7 天内 3 次晨起空腹</b>的平均值。</div><div class="gauges"><p class="gtt">回升体重 ÷ 已减体重</p><div class="gz"><span>药物</span><div class="gbar"><i style="flex:25;background:#2fbf95"><b>&lt;25% 维持成功</b></i><i style="flex:25;background:#ffc93c"><b>25%~50% 预警</b></i><i style="flex:50;background:#ff5a3c"><b>&gt;50% 显著反弹</b></i></div></div><div class="gz"><span>生活方式</span><div class="gbar"><i style="flex:50;background:#2fbf95"><b>&lt;50%</b></i><i style="flex:50;background:#ff5a3c"><b>&gt;50% 反弹</b></i></div></div><div class="gz"><span>代谢术式</span><div class="gbar"><i style="flex:20;background:#2fbf95"><b>&lt;20%</b></i><i style="flex:5;background:#ffc93c"><b></b></i><i style="flex:75;background:#ff5a3c"><b>&gt;25% 反弹（20%~25% 预警）</b></i></div></div></div><div class="cols c3 "><div><div class="note " style="--bg:#ffc93c;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>药物</h4>停药后 2 年内看；“维持成功”还要求绝对回升 <b>&lt;3.0 kg</b></div></div><div><div class="note " style="--bg:#2fbf95;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>生活方式</h4>减重结束后 1~2 年内看</div></div><div><div class="note " style="--bg:#ff9eb5;--rot:1.2deg"><i class="tape" style="--r:-7.6deg"></i><h4>代谢术式</h4>辅助指标：绝对增加 &gt;10 kg、BMI 较谷底 +5 kg/m²</div></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>1</div><div class="rt"><p>把临床显著的体重回升和短期生理波动<b>分开</b>，建立分级、分场景的反弹定义。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">02</span><span class="sec">推荐 2 · 反弹爱在什么时候发生</span><span class="pg">P.04</span></div>
+<h1 class="h1">不同减法，<br>反弹的<mark>时间表</mark>不一样</h1><p class="dek">摸清高发窗口，随访才能卡在点上</p>
+<main><svg viewBox="0 0 900 330" class="dood"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)">
+<line x1="60" y1="280" x2="880" y2="280" stroke="#23201c" stroke-width="4"/>
+<line x1="60" y1="20" x2="60" y2="280" stroke="#23201c" stroke-width="4"/>
+<line x1="60" y1="60" x2="880" y2="60" stroke="#23201c" stroke-width="2" stroke-dasharray="10 10" opacity=".5"/>
+<text x="870" y="50" text-anchor="end" font-family="K" font-size="28" fill="#23201c">基线体重</text>
+<path d="M60 60 C140 60 170 230 260 240" stroke="#4a7cff" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M260 240 C420 236 520 120 700 70 C760 60 820 60 880 60" stroke="#ff5a3c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="260" cy="240" r="13" fill="#ffc93c" stroke="#23201c" stroke-width="4"/>
+<text x="250" y="318" text-anchor="middle" font-family="K" font-size="30" fill="#23201c">停药</text>
+<text x="700" y="318" text-anchor="middle" font-family="K" font-size="30" fill="#ff5a3c">≈1.7 年回到原点</text>
+<text x="75" y="262" font-family="K" font-size="28" fill="#4a7cff">用药减重</text>
+<text x="330" y="125" font-family="K" font-size="30" fill="#ff5a3c">每月约 +0.4 kg ↗</text></g></svg><p class="src">示意曲线，依据共识引用的数学模型推算；为短期试验数据外推，存在不确定性。</p><div class="lanes"><div style="--c:#2fbf95"><b>生活方式</b><span>减重后 <em>1~2 年</em> 多发</span></div><div style="--c:#4a7cff"><b>药物</b><span>停药后 <em>1 年内</em> 多发；约 75.3% 的减重效果逐渐丢失</span></div><div style="--c:#ff9eb5"><b>代谢术式</b><span>术后 <em>2~3 年</em> 是高峰</span></div></div><div class="bubs"><div class="bub" style="--c:#ff5a3c"><b>5.15</b><span>kg · 司美格鲁肽停药后平均回升</span></div><div class="bub" style="--c:#ffc93c"><b>3.06</b><span>kg · 艾塞那肽</span></div><div class="bub" style="--c:#2fbf95"><b>1.66</b><span>kg · 奥利司他</span></div><div class="bub" style="--c:#4a7cff"><b>1.50</b><span>kg · 利拉鲁肽</span></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>2</div><div class="rt"><p>按减重方式的反弹特点，制订<b>差异化</b>的长期随访监测计划。</p><span class="gd">1A · 强推荐<i>高质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">03</span><span class="sec">推荐 3 · 反弹不只是“胖回来”</span><span class="pg">P.05</span></div>
+<h1 class="h1">弹回来的，<br>还有<mark>血压和血糖</mark></h1><p class="dek">SURMOUNT-4 事后分析：停用替尔泊肽 1 年内，82% 的人反弹 ≥25%</p>
+<main><p class="gtt">反弹 ≥75% 的人 vs 维持良好的人</p><div class="hbs"><div class="hb"><span>腰围</span><div><i style="width:74%;background:#ff5a3c"></i></div><b>+14.7 cm</b></div><div class="hb"><span>收缩压</span><div><i style="width:52%;background:#ff5a3c"></i></div><b>+10.4 mmHg</b></div><div class="hb"><span>非 HDL 胆固醇</span><div><i style="width:54%;background:#ffc93c"></i></div><b>+10.8%</b></div><div class="hb"><span>糖化血红蛋白</span><div><i style="width:35%;background:#ffc93c"></i></div><b>+0.35%</b></div><div class="hb"><span>空腹胰岛素</span><div><i style="width:100%;background:#ff9eb5"></i></div><b>+26.3%</b></div></div><div class="cols c2 "><div><div class="note " style="--bg:#ffc93c;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>体重“过山车”</h4>8.3 万人的回顾性研究：体重反复循环者，睡眠呼吸暂停、脂肪肝、2 型糖尿病风险增加近 <b>30%</b>，心衰风险增加超过 <b>50%</b>。</div></div><div><div class="note " style="--bg:#ff9eb5;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>别漏了暴食</h4>暴食障碍是术后反弹的独立危险因素，随访要常规看心理状态。</div></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>3</div><div class="rt"><p>帮患者建立<b>长期疾病管理</b>理念：目标从短期掉秤转向长期稳住体重、持续改善代谢；常规监测心理状态，及早识别暴食障碍。</p><span class="gd">1A · 强推荐<i>高质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">04</span><span class="sec">推荐 4 · 身体为什么要“弹回去”</span><span class="pg">P.06</span></div>
+<h1 class="h1">身体的<mark>四个小心机</mark></h1><p class="dek">反弹不是意志力差，是身体在拼命保住原来的体重</p>
+<main><div class="mech"><div class="mc" style="--c:#ffc93c;--rot:-1.5deg"><em>⚡</em><b>代谢“省电模式”</b><span>减重后静息能量消耗的下降，比体重掉得还多；越省电，越饿</span></div><div class="mc" style="--c:#ff9eb5;--rot:1.2deg"><em>🍩</em><b>食欲信号变了</b><span>饥饿素升高，PYY、GLP-1 下降：身体一直在喊“快吃”</span></div><div class="mc" style="--c:#ff5a3c;--rot:1deg"><em>🧠</em><b>脂肪细胞有记忆</b><span>体积变小但数量基本不减；表观遗传留下“肥胖记忆”，再遇热量过剩，储脂更快</span></div><div class="mc" style="--c:#2fbf95;--rot:-1deg"><em>🦠</em><b>肠道微生物</b><span>菌落组成随减重改变，基线特征可能影响减重轨迹（目前多为动物研究）</span></div></div><div class="note lt" style="--bg:#4a7cff;--rot:-0.6deg"><i class="tape" style="--r:-2.2deg"></i><h4>对照研究里的线索</h4>饮食减重 1 年后，基础和餐后饥饿素水平都偏高、餐后 GLP-1 没变化；而袖状胃切除、胃旁路后呈现的是“抑制食欲”的信号谱。</div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>4</div><div class="rt"><p>认识反弹的病理生理基础，维持期用个性化策略；在稳住效果的前提下，可以<b>循序渐进</b>地减。</p><span class="gd">2C · 弱推荐<i>低质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">05</span><span class="sec">推荐 5 · 6 · 谁更容易反弹</span><span class="pg">P.07</span></div>
+<h1 class="h1">先给反弹风险<br>做个<mark>体检</mark></h1><p class="dek">不同阶段查不同的东西，查完再定随访密度</p>
+<main><div class="cols c2 "><div><div class="note " style="--bg:#ffc93c;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>① 开始前</h4><ul class="ck"><li>家族史</li><li>初始 BMI</li><li>肥胖病程</li><li>既往减重 / 反弹史</li></ul></div></div><div><div class="note " style="--bg:#ff9eb5;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>② 减重中</h4><ul class="ck"><li>减重速度（过快和远期反弹相关）</li><li>骨骼肌量变化</li></ul></div></div></div><div class="cols c2 "><div><div class="note " style="--bg:#2fbf95;--rot:0.8deg"><i class="tape" style="--r:-6.4deg"></i><h4>③ 全程</h4><ul class="ck"><li>情绪调节，尤其情绪化进食</li><li>进食行为与饮食结构</li><li>自我调节能力</li><li>社会支持</li></ul></div></div><div><div class="note " style="--bg:#4a7cff;--rot:-0.8deg"><i class="tape" style="--r:-1.5999999999999996deg"></i><h4>④ 环境</h4><ul class="ck"><li>居住环境、工作性质</li><li>食物可获得性</li><li>社会经济状况</li></ul></div></div></div><div class="note lt" style="--bg:#ffc93c;--rot:0deg">FTO 基因 rs9939609 风险等位基因与反弹相关，但会被饮食、睡眠、进食节律改写。用肠促胰素类药物减重时，不配合抗阻和足量蛋白，容易连肌肉一起掉。</div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>5</div><div class="rt"><p>所有接受减重的患者，建立<b>动态</b>的反弹风险评估机制，按阶段完成上述评估。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>6</div><div class="rt"><p>有条件的机构可探索多组学风险评估模型；高风险者加密随访、强化干预，突出<b>体力活动</b>这类可调控因素。</p><span class="gd">2C · 弱推荐<i>低质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#2fbf95">06</span><span class="sec">推荐 7 · 维持期怎么吃</span><span class="pg">P.08</span></div>
+<h1 class="h1">从“饿着减”<br>换成<mark>“吃着稳”</mark></h1><p class="dek">极低能量饮食坚持不住，还容易诱发补偿性暴食；维持期的任务是重建能量平衡</p>
+<main><div class="cols c2 pl"><div><svg viewBox="0 0 380 380" class="plate"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)">
+<circle cx="190" cy="190" r="170" fill="#fff" stroke="#23201c" stroke-width="7"/>
+<circle cx="190" cy="190" r="130" fill="none" stroke="#23201c" stroke-width="3" opacity=".35"/>
+<path d="M190 190 L190 20 A170 170 0 0 1 350 245 Z" fill="#2fbf95" stroke="#23201c" stroke-width="5"/>
+<path d="M190 190 L350 245 A170 170 0 0 1 100 335 Z" fill="#ff5a3c" stroke="#23201c" stroke-width="5"/>
+<path d="M190 190 L100 335 A170 170 0 0 1 190 20 Z" fill="#ffc93c" stroke="#23201c" stroke-width="5"/>
+<text x="268" y="128" text-anchor="middle" font-family="K" font-size="34" fill="#23201c">蔬果</text>
+<text x="236" y="278" text-anchor="middle" font-family="K" font-size="34" fill="#fff">优质蛋白</text>
+<text x="112" y="186" text-anchor="middle" font-family="K" font-size="34" fill="#23201c">全谷物</text></g></svg></div><div><div class="bubs"><div class="bub" style="--c:#ff5a3c"><b>1.2~1.5</b><span>g/(kg·d) 蛋白质</span></div><div class="bub" style="--c:#2fbf95"><b>25~30</b><span>g/d 膳食纤维</span></div><div class="bub" style="--c:#ffc93c"><b>20%~25%</b><span>蛋白质占全天能量</span></div></div></div></div><div class="note " style="--bg:#4a7cff;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>什么时候算进入“维持期”</h4>达到个体化目标后，体重<b>连续 1~3 个月不再下降</b>，且波动在 3% 以内。</div><div class="cols c2 "><div><div class="note " style="--bg:#ff9eb5;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>蛋白质加量前</h4>eGFR ≥60、无大量白蛋白尿、无禁忌才考虑；慢性肾脏病早期也要营养科、肾内科联合评估。</div></div><div><div class="note " style="--bg:#ffc93c;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>高风险场景</h4>聚餐、节假日提前定策略：先吃蔬菜和蛋白、定好份量、别空腹赴宴。</div></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>7</div><div class="rt"><p>把减重期的医用能量限制膳食，平稳过渡为<b>长期吃得下去</b>的均衡膳食；条件允许时蛋白质 1.2~1.5 g/(kg·d)、膳食纤维 25~30 g/d。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#4a7cff">07</span><span class="sec">推荐 8 · 维持期怎么动</span><span class="pg">P.09</span></div>
+<h1 class="h1">每周 150 分钟？<br>维持期<mark>不够用</mark></h1><p class="dek">常规推荐量挡不住减重后的反弹压力</p>
+<main><div class="week"><div><b>一</b><i style="height:60%"></i><span>40′</span></div><div><b>二</b><i style="height:45%"></i><span>30′</span></div><div><b>三</b><i style="height:60%"></i><span>40′+抗阻</span></div><div><b>四</b><i style="height:45%"></i><span>30′</span></div><div><b>五</b><i style="height:60%"></i><span>40′+抗阻</span></div><div><b>六</b><i style="height:90%"></i><span>60′</span></div><div><b>日</b><i style="height:45%"></i><span>30′</span></div></div><p class="src">示例：一周约 270 min 中等强度有氧 + 2 次全身抗阻，可分散累积</p><div class="bubs"><div class="bub" style="--c:#ff5a3c"><b>200~300</b><span>min/周 中等强度有氧</span></div><div class="bub" style="--c:#4a7cff"><b>2~3</b><span>次/周 全身抗阻</span></div><div class="bub" style="--c:#2fbf95"><b>NEAT</b><span>非运动性活动产热</span></div></div><div class="cols c2 "><div><div class="note " style="--bg:#2fbf95;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>悄悄掉线的 NEAT</h4>减重后交感活性下调，站立、走动这些“小动作”会不知不觉变少。<br>→ 站立办公、步行通勤、少坐多走。</div></div><div><div class="note " style="--bg:#ffc93c;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>坚持的小技巧</h4>固定运动时间、找个搭子、选喜欢的项目、戴手环记录。</div></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>8</div><div class="rt"><p>个性化、循序渐进；动之前先评估 BMI、关节、运动基础和合并症。每周 ≥200~300 min 中等强度有氧 + 2~3 次抗阻，并增加日常活动量。</p><span class="gd">1A · 强推荐<i>高质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff9eb5">08</span><span class="sec">推荐 9 · 自我监测</span><span class="pg">P.10</span></div>
+<h1 class="h1">称体重，贵在<br><mark>雷打不动</mark></h1><p class="dek">和少反弹相关的，主要是称重这件事坚持得稳不稳，而不是天数凑够</p>
+<main><div class="cal"><div class=""><b>一</b>⚖️📝</div><div class=""><b>二</b>⚖️</div><div class=""><b>三</b>⚖️📝</div><div class=""><b>四</b>⚖️</div><div class=""><b>五</b>⚖️📝</div><div class=""><b>六</b>⚖️</div><div class="off"><b>日</b></div></div><p class="src">⚖️ 称重 ≥6 天/周　📝 饮食记录 ≥3 天/周（个体化灵活掌握）</p><div class="cols c2 "><div><div class="note " style="--bg:#ffc93c;--rot:-1.2deg"><i class="tape" style="--r:-0.40000000000000036deg"></i><h4>标准化称重三件套</h4><b>晨起空腹</b>、<b>同样着装</b>、<b>同一台秤</b>，数据才有可比性。</div></div><div><div class="note " style="--bg:#ff9eb5;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>别躲着秤</h4>体重回升时人容易焦虑、干脆不称。可这时候恰恰更需要数据。</div></div></div><div class="note lt" style="--bg:#2fbf95;--rot:0deg">饮食记录每周 5~6 天获益更明显。手机 App、手环帮着记，复诊时医护可以据此给个性化反馈。</div><div class="cols c2 "><div><div class="note " style="--bg:#4a7cff;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>秤上的数怎么看</h4>单日起落 1~2 kg 多是水分，看<b>一周的平均走势</b>；连续几周往上走，才是该出手的信号。</div></div><div><div class="note " style="--bg:#ffc93c;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>数据用起来</h4>高频数据可以搭一个“预警 → 干预”机制：一发现回升趋势，就提早启动强化干预。</div></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>9</div><div class="rt"><p>维持期坚持规律自我监测：饮食记录每周 ≥3 天，体重每周 ≥6 天，测量条件标准化；鼓励用数字工具辅助。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#4a7cff">09</span><span class="sec">推荐 10 · 11 · 12 · 药物与术式</span><span class="pg">P.11</span></div>
+<h1 class="h1">药停了会弹，<br>那就<mark>别急着停</mark></h1><p class="dek">肥胖是慢性、复发性疾病，减重药不该当短疗程用</p>
+<main><div class="recs"><div class="rec"><div class="stamp" style="--c:#4a7cff"><small>推荐</small>10</div><div class="rt"><p>达到目标体重后，可考虑<b>长期药物维持</b>，按体重、耐受性个体化调剂量；不得不中断的，恢复时重新评估起始剂量、重新滴定。</p><span class="gd">1A · 强推荐<i>高质量证据</i></span></div></div></div><div class="note lt" style="--bg:#4a7cff;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>维持剂量的例子</h4>替尔泊肽研究中，5 mg 每周 1 次作为维持剂量，仍能保住主要减重效果和代谢获益（STEP 4、SURMOUNT-4 均显示停药会回升）。</div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff9eb5"><small>推荐</small>11</div><div class="rt"><p>代谢术后：较术后谷底体重回升 <b>≥已减重量的 20%</b>，就是启动强化干预的警戒线，按阶梯升级。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div><div class="ladder"><div style="--c:#2fbf95"><em>1</em><b>强化生活方式 + 认知行为疗法</b><span>首选</span></div><div style="--c:#ffc93c"><em>2</em><b>联用肠促胰素类药物</b><span>效果欠佳时</span></div><div style="--c:#ff5a3c"><em>3</em><b>评估内镜或修正术式</b><span>保守无效且符合指征</span></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ffc93c"><small>推荐</small>12</div><div class="rt"><p>单靶点药物 3 个月减重 &lt;5% 或出现反弹，可考虑 <b>GLP-1/GIP 双受体激动剂</b>等。</p><span class="gd">2B · 弱推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ffc93c">10</span><span class="sec">推荐 13 · 不良反应</span><span class="pg">P.12</span></div>
+<h1 class="h1">胃肠闹脾气？<br>先调吃法，<mark>别硬扛</mark></h1><p class="dek">胃肠反应是很常见、剂量相关、多发于加量期的不良反应，也是停药的主因之一</p>
+<main><div class="gi"><div style="--c:#ffc93c"><em>🤢</em><b>恶心 / 呕吐</b><p>少量多餐、慢慢吃；姜、薄荷、苹果；餐后直立 ≥30 min</p><small>⚠ 多在 4~5 周出现、约 8 天缓解；无效就推迟加量，维持 2~4 周；出现脱水征象暂停用药</small></div><div style="--c:#4a7cff"><em>💧</em><b>腹泻</b><p>避开含山梨糖醇的无糖食品；补水和电解质；少点高纤维、乳制品、咖啡、酒</p><small>⚠ 每日 &gt;6 次或 &gt;5 天，伴发热、腹痛、血便 → 暂停并转消化科</small></div><div style="--c:#2fbf95"><em>🧱</em><b>便秘</b><p>主动喝水（饱腹感会让人忘了喝）；加纤维、多活动</p><small>⚠ 中位持续可达 47 天；剧烈腹痛、停止排气排便要警惕肠梗阻</small></div><div style="--c:#ff9eb5"><em>🎈</em><b>腹胀 / 反流</b><p>少量多餐；避开咖啡、茶、巧克力、碳酸饮料、高脂食物；饭后别马上躺</p><small>⚠ 已有胃轻瘫者相对禁忌；呕血、黑便、吞咽疼痛 → 停药尽快就医</small></div></div><div class="note " style="--bg:#ff5a3c;--rot:-0.8deg"><i class="tape" style="--r:-1.5999999999999996deg"></i><h4>用药前先排除</h4>活动性胰腺炎、MTC（髓样癌）、MEN2 患者不用；既往胆胰疾病、胃肠动力障碍、联用胰岛素或磺脲类、增殖期视网膜病变、CKD 3 期及以上要谨慎评估。</div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>13</div><div class="rt"><p>用药前讲清楚：<b>生活方式才是地基</b>，药物建在它上面；提前告知常见和少见不良反应；“<b>低剂量起始、缓慢递增</b>”。</p><span class="gd">2B · 弱推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff9eb5">11</span><span class="sec">推荐 14 · 15 · 16 · 心理支持</span><span class="pg">P.13</span></div>
+<h1 class="h1">“胖了一斤，<br>前功尽弃了”？<mark>不至于</mark></h1><p class="dek">维持期常见两种心态：坚持累了的“依从性疲劳”，和盯着秤的“体重波动焦虑”</p>
+<main><div class="chat"><div class="q">这周又胖了 1 斤，前面全白费了……</div><div class="a">这是“全或无”思维。1 斤在正常波动里，看的是一个月的趋势 🙂</div></div><div class="psy"><div style="--c:#ffc93c;--rot:-1deg"><b>CBT</b><small>认知行为疗法</small><p>识别“必须完美，否则失败”这类想法；提前演练高危场景的应对；识别暴食前兆，换成替代行为。</p></div><div style="--c:#ff9eb5;--rot:1deg"><b>MI</b><small>动机式访谈</small><p>合作、接纳、唤起、同情。把健康目标和“自己在乎的事”连起来；每次 15~30 min，维持期每 3~6 个月 1~2 次。</p></div><div style="--c:#2fbf95;--rot:-0.6deg"><b>ACT</b><small>接受与承诺疗法</small><p>接纳不舒服的情绪，不被念头牵着走，按价值方向行动；适合情绪化进食、有反弹史的人。</p></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ffc93c"><small>推荐</small>14</div><div class="rt"><p>针对依从性疲劳和体重波动焦虑，由受训医务人员或心理师实施 <b>CBT</b>；有情绪性进食或暴食障碍者，给专项 CBT。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div><div class="rec"><div class="stamp" style="--c:#ff9eb5"><small>推荐</small>15</div><div class="rt"><p>长期随访中定期用<b>动机式访谈</b>，通过价值澄清强化内在动机。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div><div class="rec"><div class="stamp" style="--c:#2fbf95"><small>推荐</small>16</div><div class="rt"><p>把 <b>ACT</b> 纳入维持期心理支持，提高心理灵活性、减少情绪化进食。</p><span class="gd">2B · 弱推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#2fbf95">12</span><span class="sec">推荐 17 · 19 · 谁来管、怎么管</span><span class="pg">P.14</span></div>
+<h1 class="h1">一个人坚持太难，<br>得有<mark>一支队伍</mark></h1><p class="dek">专科轮岗容易让随访断档，个案管理师负责把线串起来</p>
+<main><div class="team"><div class="hub">个案管理师<small>协调 · 预警 · 联动</small></div><span style="--i:0">内分泌科</span><span style="--i:1">营养科</span><span style="--i:2">运动医学</span><span style="--i:3">减重代谢外科</span><span style="--i:4">消化内科</span><span style="--i:5">精神卫生</span><span style="--i:6">中医科</span></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#4a7cff"><small>推荐</small>17</div><div class="rt"><p>内分泌科牵头、<b>个案管理师</b>为协调核心，多学科提供全周期连续管理；减重后制订 ≥1 年的维持方案。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div><div class="dig"><div style="--c:#ffc93c"><em>📱</em><b>经验证的 App 自我监测</b></div><div style="--c:#ff9eb5"><em>🎥</em><b>远程视频随访</b></div><div style="--c:#2fbf95"><em>⌚</em><b>可穿戴数据接入记录</b></div><div style="--c:#4a7cff"><em>👥</em><b>线上同伴小组</b></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#2fbf95"><small>推荐</small>19</div><div class="rt"><p>数字健康作为传统随访的<b>补充</b>，构建“线上 + 线下”整合随访；线下面诊在建立信任、处理复杂问题上不可替代。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">13</span><span class="sec">推荐 18 · 分级随访（原文图 1 重绘）</span><span class="pg">P.15</span></div>
+<h1 class="h1">高风险每月见，<br><mark>低风险</mark>也别失联</h1><p class="dek">“就高不就低”：任一条符合高一级标准，就按高一级管理</p>
+<main><div class="risk"><div style="--c:#ff5a3c"><div class="rh"><b>高风险</b><span>每月 1 次</span></div><ul><li>药物：停药后 0~6 个月</li><li>术式：术后 0~12 个月、24~36 个月</li><li>生活方式：结束后 0~3 个月</li><li>合并 ≥2 项代谢并发症，或多次反弹</li></ul></div><div style="--c:#ffc93c"><div class="rh"><b>中风险</b><span>每 2~3 个月 1 次</span></div><ul><li>药物：停药后 6~12 个月，或单纯维持期</li><li>术式：术后 12~24 个月、36~48 个月</li><li>生活方式：结束后 3~12 个月</li><li>1 项代谢并发症，或依从性一般</li></ul></div><div style="--c:#2fbf95"><div class="rh"><b>低风险</b><span>每 3~6 个月 1 次</span></div><ul><li>药物：停药 &gt;12 个月且体重稳定</li><li>术式：术后 &gt;48 个月</li><li>生活方式：结束 &gt;12 个月</li><li>无并发症、依从性好、无反弹史</li></ul></div></div><div class="cols c2 "><div><div class="note " style="--bg:#ff5a3c;--rot:-1deg"><i class="tape" style="--r:-1deg"></i><h4>↑ 上调一级</h4>随访中体重反弹或合并症加重 → 上调并加密随访</div></div><div><div class="note " style="--bg:#2fbf95;--rot:1deg"><i class="tape" style="--r:-7deg"></i><h4>↓ 下调一级</h4>体重持续稳定满 12 个月 → 下调一级</div></div></div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>18</div><div class="rt"><p>按减重方式和健康损害程度分级随访；强化维持随访期 <b>≥12 个月</b>，之后转入终身年度或风险驱动随访（≥1 次/年），<b>不终止管理</b>。</p><span class="gd">1B · 强推荐<i>中等质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ffc93c">14</span><span class="sec">推荐 20 · 随访看什么</span><span class="pg">P.16</span></div>
+<h1 class="h1">复诊别只<br>上秤看<mark>一个数</mark></h1><p class="dek">只盯体重，早期反弹和多系统问题都容易漏掉</p>
+<main><div class="mods"><div style="--c:#ff5a3c"><em>🫀</em><b>代谢与心血管</b><span>血糖、HbA1c、血脂、血压</span></div><div style="--c:#2fbf95"><em>🦠</em><b>肠道健康</b><span>排便频率、性状，发酵食物</span></div><div style="--c:#ffc93c"><em>🔥</em><b>炎症水平</b><span>超敏 C 反应蛋白等（有条件时）</span></div><div style="--c:#4a7cff"><em>😴</em><b>睡眠状况</b><span>时长、质量</span></div><div style="--c:#ff9eb5"><em>💭</em><b>心理情绪</b><span>PHQ-9、GAD-7</span></div><div style="--c:#4a7cff"><em>🏃</em><b>运动体能</b><span>有氧、抗阻次数与强度</span></div><div style="--c:#2fbf95"><em>🌿</em><b>生活质量</b><span>健康相关生活质量量表</span></div><div style="--c:#ffc93c"><em>📏</em><b>人体测量</b><span>体重、BMI、腰臀比、体脂率</span></div></div><div class="note " style="--bg:#ffc93c;--rot:-0.8deg"><i class="tape" style="--r:-1.5999999999999996deg"></i><h4>饮食与食欲也要问</h4>每天膳食纤维够不够、每周吃几次深海鱼 / 坚果 / 浆果 / 橄榄油；饥饿感多强、暴饮暴食几次、对高糖高脂的渴望程度。</div><div class="note lt" style="--bg:#4a7cff;--rot:0.8deg"><i class="tape" style="--r:-6.4deg"></i><h4>有条件再加</h4>内脏脂肪面积、骨密度（DXA 或生物电阻抗），评估去脂体重丢失和骨质疏松风险。</div><div class="recs"><div class="rec"><div class="stamp" style="--c:#ff5a3c"><small>推荐</small>20</div><div class="rt"><p>建立结构化多维评估：至少覆盖代谢与心血管、肠道、炎症、睡眠、心理、运动体能、生活质量<b>七大模块</b>，加上人体测量，不只看体重。</p><span class="gd">1A · 强推荐<i>高质量证据</i></span></div></div></div></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section><section class="card ">
+<div class="top"><span class="chip" style="--c:#ff5a3c">∞</span><span class="sec">防反弹小抄</span><span class="pg">P.17</span></div>
+<h1 class="h1">八个字，<br>贴在冰箱上</h1><p class="dek">截图保存，复诊前对一对</p>
+<main><div class="tips"><div style="--c:#ffc93c;--rot:-1.5deg"><b>判</b><span>回升 &gt;已减体重的一半才算显著反弹；每天 1~2 kg 波动不算</span></div><div style="--c:#ff9eb5;--rot:1deg"><b>防</b><span>停药后 1 年、术后 2~3 年、生活方式结束后 1~2 年，是高发窗口</span></div><div style="--c:#2fbf95;--rot:1.2deg"><b>吃</b><span>蛋白质 1.2~1.5 g/(kg·d)，膳食纤维 25~30 g/d，不靠饿</span></div><div style="--c:#4a7cff;--rot:-0.8deg"><b>动</b><span>每周 200~300 min 有氧 + 2~3 次抗阻，多站多走</span></div><div style="--c:#ffc93c;--rot:-1deg"><b>称</b><span>每周称 ≥6 天，晨起空腹、同衣同秤</span></div><div style="--c:#ff9eb5;--rot:1.4deg"><b>药</b><span>达标后可长期维持，别擅自停；不良反应先调吃法</span></div><div style="--c:#2fbf95;--rot:0.8deg"><b>心</b><span>CBT / 动机式访谈 / ACT，对付“全或无”和情绪化进食</span></div><div style="--c:#4a7cff;--rot:-1.2deg"><b>随</b><span>强化随访 ≥12 个月，之后每年至少 1 次，管理不终止</span></div></div><div class="bubs"><div class="bub" style="--c:#ff5a3c"><b>≥12</b><span>个月 · 强化维持随访</span></div><div class="bub" style="--c:#ffc93c"><b>≥6</b><span>天/周 · 称重</span></div><div class="bub" style="--c:#2fbf95"><b>200~300</b><span>min/周 · 有氧</span></div></div><p class="hand big">减重是一场冲刺，<b>维持是一场马拉松</b>。</p></main>
+<footer>中华医学会糖尿病学分会肥胖与糖尿病学组. 成人肥胖反弹预防与长期体重维持管理专家共识（2026 版）. 中华糖尿病杂志, 2026, 18(11): 1020-1036 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer></section></body></html>
