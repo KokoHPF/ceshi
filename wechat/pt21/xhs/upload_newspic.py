@@ -66,7 +66,7 @@ def main():
         sys.exit("请先设置环境变量 WX_APPID 和 WX_SECRET")
     token = call(f"{API}/token?grant_type=client_credential&appid={appid}&secret={secret}")["access_token"]
 
-    cards = sorted((HERE / "out").glob("card*.jpg"))[:20]
+    cards = sorted((HERE / "out").glob("card*.jpg"))[:18]
     ids = []
     for p in cards:
         mid = upload(f"{API}/material/add_material?access_token={token}&type=image", p)["media_id"]
