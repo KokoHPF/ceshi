@@ -43,23 +43,69 @@ SECS = ['背景', '诊断与评估', '急性发作期', '降尿酸', '特殊情�
 
 def page(si, title, dek, inner):
     CARDS.append(('', f'''
-<header class="top"><span class="brand"><s></s>痛风诊治指南 2026</span><span class="pg">{{N}}</span></header>
+<header class="top"><span class="brand"><s></s>痛风指南 2026 · 解读</span><span class="pg">{{N}}</span></header>
 <div class="eye">{SECS[si]}</div>
 <h1>{title}</h1>
 {f'<p class="dek">{dek}</p>' if dek else ''}
 <main>{inner}</main>
-<footer>来源：中国痛风诊治指南（2026）. 中华内科杂志, 2026, 65(12): 1317-1345 · 仅供交流参考，如有侵权请联系删除</footer>'''))
+<footer>解读依据：中国痛风诊治指南（2026）. 中华内科杂志, 2026, 65(12): 1317-1345 · 非原文转载，仅供交流参考，如有侵权请联系删除</footer>'''))
 
 
-# ================= 封面 =================
-CARDS.append(('cover', f'''
-<div class="cv-top"><span>中华内科杂志 · 2026 年 12 月</span><span>要点速览</span></div>
-<div class="cv-kicker">中国痛风诊治指南</div>
-<div class="cv-title">痛风<br><span>2026</span></div>
-<p class="cv-sub">11 个临床问题，<b>一套看懂</b>。<br>从诊断、急性发作，到降尿酸与长期管理。</p>
-<div class="cv-img"><img src="{img('pol')}"><i>偏振光下的尿酸盐结晶 · Ed Uthman / Flickr · CC BY-SA 2.0</i></div>
-<div class="cv-chips"><span>诊断</span><span>评估</span><span>急性期</span><span>降尿酸</span><span>预防发作</span><span>难治性</span><span>痛风石</span><span>随访</span><span>生活方式</span><span>合并症</span></div>
-<div class="cv-foot">读书笔记 · 整理自《中国痛风诊治指南（2026）》 · 仅供交流参考，如有侵权请联系删除</div>'''))
+# ================= 封面（多版本，COVER 环境变量选择）=================
+FOOT = '<div class="cv-foot">指南解读 · 内容依据《中国痛风诊治指南（2026）》，中华内科杂志 2026;65(12):1317-1345 · 非原文转载，仅供交流参考，如有侵权请联系删除</div>'
+QS = ['如何诊断', '如何评估', '原则与目标', '急性发作', '降尿酸', '预防发作', '难治性痛风', '痛风石', '随访', '生活方式', '合并症']
+SVG_JOINT = '''<svg viewBox="0 0 900 520" width="900" height="520" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="bn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fbfbfd"/><stop offset="1" stop-color="#e4e4e9"/></linearGradient>
+<radialGradient id="inf" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff453a" stop-opacity=".45"/><stop offset="1" stop-color="#ff453a" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="450" cy="262" rx="300" ry="200" fill="url(#inf)"/>
+<path d="M40 190 H330 Q395 190 405 262 Q395 334 330 334 H40 Z" fill="url(#bn)" stroke="#c7c7cc" stroke-width="3"/>
+<path d="M860 200 H560 Q500 205 492 262 Q500 319 560 324 H860 Z" fill="url(#bn)" stroke="#c7c7cc" stroke-width="3"/>
+<path d="M405 262 Q395 190 330 186 M405 262 Q395 334 330 338" fill="none" stroke="#ff9f0a" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#ff375f" stroke-width="5" stroke-linecap="round">
+<line x1="425" y1="215" x2="455" y2="240"/><line x1="440" y1="285" x2="478" y2="270"/><line x1="420" y1="250" x2="430" y2="300"/>
+<line x1="462" y1="215" x2="470" y2="250"/><line x1="452" y1="300" x2="480" y2="322"/><line x1="470" y1="282" x2="486" y2="246"/>
+<line x1="436" y1="322" x2="460" y2="310"/><line x1="444" y1="200" x2="476" y2="206"/></g>
+<g font-family="S" font-size="26" fill="#1d1d1f" font-weight="700">
+<line x1="470" y1="210" x2="610" y2="110" stroke="#1d1d1f" stroke-width="2"/><text x="618" y="104">尿酸盐（MSU）晶体</text>
+<line x1="350" y1="340" x2="250" y2="440" stroke="#1d1d1f" stroke-width="2"/><text x="60" y="470">软骨表面沉积 · 超声“双轨征”</text>
+<text x="70" y="270" font-size="24" fill="#6e6e73" font-weight="500">跖骨头</text><text x="720" y="270" font-size="24" fill="#6e6e73" font-weight="500">近节趾骨</text></g>
+</svg>'''
+
+COVERS = {
+'A': ('cover cvA', f'''
+<div class="cv-top"><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span><span>指南解读</span></div>
+<div class="cv-kicker">新版指南解读 · 11 个临床问题</div>
+<div class="cv-title">《中国痛风<br>诊治指南》<span>2026 · 解读</span></div>
+<p class="cv-sub">诊断、急性发作、降尿酸、长期管理，<b>一套速查卡看懂</b>。</p>
+<div class="cv-hero">
+ <div><b>&lt;360</b><i>μmol/L</i><span>所有人血尿酸<br>持续达标</span></div>
+ <div><b>&lt;300</b><i>μmol/L</i><span>有痛风石<br>直到消退</span></div>
+ <div><b>≥2</b><i>次/年</i><span>发作即启动<br>降尿酸</span></div>
+</div>
+<div class="cv-chips">{''.join(f'<span>{q}</span>' for q in QS)}</div>
+{FOOT}'''),
+'B': ('cover cvB', f'''
+<div class="cv-top"><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span><span>指南解读</span></div>
+<div class="cv-kicker">新版指南解读 · 11 个临床问题</div>
+<div class="cv-title">《中国痛风<br>诊治指南》<span>2026 · 解读</span></div>
+<p class="cv-sub">从诊断到长期管理，<b>一套看懂</b>。</p>
+<div class="cv-img"><img src="{img('hand')}"><div class="cv-cap"><b>这是痛风石</b>尿酸盐晶体在皮下沉积形成的结节。<br>血尿酸长期不达标，晶体就会越积越多。<i>ex_magician / Flickr · CC BY 2.0</i></div></div>
+<div class="cv-chips">{''.join(f'<span>{q}</span>' for q in QS)}</div>
+{FOOT}'''),
+'C': ('cover cvC', f'''
+<div class="cv-top"><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span><span>指南解读</span></div>
+<div class="cv-title">《中国痛风<br>诊治指南》<span>2026 · 解读</span></div>
+<p class="cv-sub">11 个临床问题，<b>每一问都有推荐等级</b>。</p>
+<div class="cv-grid">{''.join(f'<div><b>Q{i+1:02d}</b><span>{q}</span></div>' for i, q in enumerate(QS))}<div class="all"><b>18</b><span>张速查卡</span></div></div>
+{FOOT}'''),
+'D': ('cover cvD', f'''
+<div class="cv-top"><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span><span>指南解读</span></div>
+<div class="cv-kicker">新版指南解读 · 11 个临床问题</div>
+<div class="cv-title">《中国痛风<br>诊治指南》<span>2026 · 解读</span></div>
+<div class="cv-ill">{SVG_JOINT}<p>痛风的本质：<b>尿酸盐晶体</b> 在关节内沉积，诱发炎症。<br>好发于 <b>第一跖趾关节</b>（大脚趾根部）。</p></div>
+{FOOT}'''),
+}
+CARDS.append(COVERS[os.environ.get('COVER', 'A')])
 
 # ================= 1 背景 =================
 page(0, '为什么要更新指南', '<b>年轻化、复发率高、合并症多</b>，是我国痛风的三个突出特点', f'''
@@ -251,18 +297,36 @@ b{font-weight:700}
 .sum em{flex:none;width:112px;text-align:center;background:linear-gradient(135deg,var(--red),var(--org));color:#fff;font-size:.8em;padding:6px 0}
 .sum p{font-size:.92em;line-height:1.45}
 /* 封面 */
-.cover{background:#000;color:#f5f5f7;padding:60px 70px 46px}
+.cover{padding:60px 70px 46px}
 .cv-top{display:flex;justify-content:space-between;font-size:24px;color:#86868b}
-.cv-kicker{margin-top:56px;font-size:38px;font-weight:700;color:#f5f5f7;letter-spacing:4px}
-.cv-title{font-size:200px;font-weight:900;line-height:.98;letter-spacing:-6px;margin-top:8px}
-.cv-title span{background:linear-gradient(100deg,#ff453a,#ff9f0a 60%,#ffd60a);-webkit-background-clip:text;color:transparent}
-.cv-sub{font-size:36px;line-height:1.5;color:#a1a1a6;margin-top:26px}.cv-sub b{color:#fff}
-.cv-img{margin-top:38px;height:400px;border-radius:36px;overflow:hidden;position:relative}
-.cv-img img{width:100%;height:100%;object-fit:cover}
-.cv-img i{position:absolute;right:22px;bottom:14px;font-style:normal;font-size:16px;color:rgba(255,255,255,.7)}
+.cv-kicker{margin-top:50px;font-size:32px;font-weight:700;letter-spacing:3px;color:var(--red)}
+.cv-title{font-size:124px;font-weight:900;line-height:1.08;letter-spacing:-3px;margin-top:14px}
+.cv-title span{display:block;font-size:92px;letter-spacing:-1px;margin-left:8px;background:linear-gradient(100deg,#ff453a,#ff9f0a 70%);-webkit-background-clip:text;color:transparent;margin-top:4px}
+.cv-sub{font-size:34px;line-height:1.5;color:var(--sub);margin-top:24px}.cv-sub b{color:var(--ink)}
 .cv-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.cv-chips span{border:1.5px solid #3a3a3c;border-radius:999px;padding:6px 20px;font-size:24px;color:#d2d2d7}
-.cv-foot{position:absolute;left:70px;right:70px;bottom:40px;font-size:18px;color:#6e6e73}
+.cv-chips span{border-radius:999px;padding:6px 20px;font-size:24px;background:#fff;color:#424245}
+.cv-foot{position:absolute;left:70px;right:70px;bottom:36px;font-size:17px;color:#86868b;line-height:1.5}
+.cv-hero{display:flex;gap:16px;margin-top:44px}
+.cv-hero div{flex:1;background:#fff;border-radius:32px;padding:30px 26px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.cv-hero b{font-size:86px;font-weight:900;letter-spacing:-2px;line-height:1;background:linear-gradient(135deg,#ff453a,#ff9f0a);-webkit-background-clip:text;color:transparent}
+.cv-hero i{font-style:normal;font-size:22px;font-weight:700;color:var(--red);display:block;margin-top:6px}
+.cv-hero span{display:block;font-size:26px;color:var(--sub);margin-top:12px;line-height:1.4}
+.cvB{background:#000;color:#f5f5f7}.cvB .cv-sub{color:#a1a1a6}.cvB .cv-sub b{color:#fff}
+.cvB .cv-title span{background:linear-gradient(100deg,#ff453a,#ff9f0a 60%,#ffd60a);-webkit-background-clip:text}
+.cvB .cv-chips span{background:#1c1c1e;color:#d2d2d7}.cvB .cv-foot{color:#6e6e73}
+.cv-img{margin-top:36px;height:470px;border-radius:36px;overflow:hidden;position:relative}
+.cv-img img{width:100%;height:100%;object-fit:cover}
+.cv-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 34px 26px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:26px;line-height:1.5;color:#e5e5ea}
+.cv-cap b{display:block;font-size:40px;color:#fff;margin-bottom:4px}.cv-cap i{display:block;font-style:normal;font-size:16px;color:rgba(255,255,255,.6);margin-top:8px}
+.cvC .cv-title{margin-top:56px}
+.cv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.cv-grid div{background:#fff;border-radius:26px;padding:22px 24px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.cv-grid b{display:block;font-size:44px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,#ff453a,#ff9f0a);-webkit-background-clip:text;color:transparent;line-height:1.1}
+.cv-grid span{font-size:28px;font-weight:700}
+.cv-grid .all{background:linear-gradient(135deg,#ff453a,#ff9f0a)}.cv-grid .all b,.cv-grid .all span{color:#fff;-webkit-text-fill-color:#fff;background:none}
+.cvD{background:linear-gradient(180deg,#fff 0%,#f5f5f7 100%)}
+.cv-ill{margin-top:30px;background:#fff;border-radius:36px;padding:20px 20px 28px;box-shadow:0 2px 16px rgba(0,0,0,.05);text-align:center}
+.cv-ill svg{width:100%;height:auto}.cv-ill p{font-size:28px;color:var(--sub);line-height:1.5;margin-top:6px}.cv-ill p b{color:var(--ink)}
 '''.replace('{FONTS}', FONTS)
 total = len(CARDS)
 html = '<!doctype html><html><head><meta charset="utf-8"><style>' + CSS + '</style></head><body>'
