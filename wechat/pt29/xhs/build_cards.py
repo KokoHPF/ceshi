@@ -69,7 +69,7 @@ CARDS.append(('cover', f'''
   <div class="cv-topic">肩　·　盂肱关节活动度</div>
 </div>
 <div class="cv-mid2">
-  <div class="cv-main2"><img src="{b64('3_2')}"><img src="{b64('3_6')}"></div>
+  <div class="cv-main2"><img src="{b64('3_3')}"><img src="{b64('3_6')}"></div>
   <div class="cv-row3"><img src="{b64('3_4')}"><img src="{b64('3_7')}"><img src="{b64('3_5')}"></div>
 </div>
 <div class="cv-toc">
@@ -191,9 +191,9 @@ EXTRA = '''
 .side>.frow.v.w420{width:420px}
 .side .txt>.frow{margin:0}
 .cv-mid2{padding:28px 68px 0;display:flex;flex-direction:column;gap:16px}
-.cv-main2{height:330px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px}
+.cv-main2{height:400px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px}
 .cv-main2 img{height:100%;min-width:0;object-fit:contain}
-.cv-row3{display:flex;gap:16px;height:250px}
+.cv-row3{display:flex;gap:16px;height:290px}
 .cv-row3 img{flex:1;min-width:0;height:100%;object-fit:cover;border:1px solid var(--line)}
 '''
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards.css')).read().replace('{FONTS}', FONTS) + EXTRA
