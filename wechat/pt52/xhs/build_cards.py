@@ -10,6 +10,7 @@ CARDS = []
 COBB = open(os.path.join(WORK, 'cobb_svg.txt')).read()
 CU = 'Cureus 2023;15:e40884 · CC BY'
 SS = 'Scoliosis Spinal Disord 2018;13:28 · CC BY'
+SR = 'Sci Rep 2022;12:18675 · CC BY'
 
 
 def img(n):
@@ -87,15 +88,14 @@ page('BACKGROUND', '背景', '一种"上了年纪才出现"的侧弯', '成年�
 # ============================ 03 诊断标准 ============================
 page('DIAGNOSIS', '诊断', '诊断：影像 + 症状，缺一不可', '以影像学退变证据为核心客观标准', f'''
 {rec(1, 'Ⅲ', '推荐', '影像需<b>同时满足</b>：① 站立位正位 X 线冠状面 <span class="r">Cobb 角 ≥ 10°</span>；② CT/MRI/X 线显示<mark>至少两项退变特征</mark>。并结合临床症状共同判定。')}
-{cols(f'<div class="svgbox">{COBB}<p class="cap"><b>示意</b>　上、下端椎终板延长线的垂线夹角即 Cobb 角</p></div>',
-      key('四类退变特征（满足 ≥2 项）', '<ol class="ol"><li>椎间隙高度<b>两侧不对称</b></li><li>关节突<b>不对称增生/退变</b></li><li>终板 <b>Modic 改变</b>（Ⅰ~Ⅲ型）</li><li>椎体间<b>侧方滑移</b></li></ol><p class="small" style="margin-top:10px">症状才是区分"单纯影像退变"与"需要干预"的关键。</p>'))}
+{cols(fig(1, 'x_cobb', '75 岁男性退行性腰椎侧弯：L1 上终板与 L5 下终板连线（黄线）的夹角即 Cobb 角，本例 14.3°。', SR, '50% 50%', 'cobb'),
+      key('四类退变特征（满足 ≥2 项）', '<ol class="ol"><li>椎间隙高度<b>两侧不对称</b></li><li>关节突<b>不对称增生/退变</b></li><li>终板 <b>Modic 改变</b>（Ⅰ~Ⅲ型）</li><li>椎体间<b>侧方滑移</b></li></ol><p class="small" style="margin-top:10px">症状才是区分"单纯影像退变"与"需要干预"的关键。</p><p class="cbn">单纯 Cobb 角增大而无退变证据，<b class="r">要警惕其他原因</b>：滑脱或椎间盘突出继发的代偿性侧弯、陈旧骨折畸形等。年龄并非绝对标准。</p>'), cls='cb')}
 {tb(['鉴别', '退行性侧弯', '成年期进展的青少年特发性侧弯'], [
     ['起病', '<b>>50 岁</b>，成年后新发', '青少年期已存在'],
     ['顶椎', '多在<b>下腰椎 L2~4</b>', '常在胸腰段'],
     ['进展', '相对缓慢', '成年后仍可快速进展'],
     ['退变', '明显的<b>节段性不对称退变</b>', '整体侧弯，退变较轻'],
 ], 'fc')}
-<p class="note">单纯 Cobb 角增大而无退变证据，<span class="wave">要警惕其他原因</span>：腰椎滑脱或椎间盘突出继发的代偿性侧弯、陈旧骨折畸形等。年龄并非绝对标准。</p>
 ''')
 
 # ============================ 04 排除 ============================
@@ -116,7 +116,7 @@ page('DIAGNOSIS', '诊断', '先排除，再诊断', '病因不同，方案完�
 page('IMAGING', '影像学', 'X 线：站着拍全脊柱', '初筛与动态评估的首选', f'''
 {rec(3, 'Ⅲ', '强推荐', '首选<mark>站立位全脊柱正侧位 X 线 + 动力位</mark>；拟外科干预者，根据需要加拍左右侧屈位（Bending 像）。')}
 <div class="side">
-{fig(1, 'x_cor', '站立位全脊柱正位片：标注 C7 铅垂线（C7PL）、骶骨中垂线（CSVL）与冠状面 Cobb 角。', CU, '50% 62%', 'tall')}
+{fig(2, 'x_cor', '站立位全脊柱正位片：标注 C7 铅垂线（C7PL）、骶骨中垂线（CSVL）与冠状面 Cobb 角。', CU, '50% 62%', 'tall')}
 <div class="plist">
 <div><h5>冠状面</h5><p><b>Cobb 角</b>（≥10° 为诊断阈值）<br>CSVL、C7PL 偏移距离</p></div>
 <div><h5>矢状面</h5><p><b>SVA</b> 矢状面垂直轴<br>LL 腰椎前凸角 · TK 胸椎后凸角</p></div>
@@ -131,7 +131,7 @@ page('IMAGING', '影像学', 'X 线：站着拍全脊柱', '初筛与动态评�
 page('CLASSIFICATION', '分型', 'SRS‑Schwab 分型：看形态', '冠状面弯型 + 三个矢状面修正参数', f'''
 {rec(6, 'Ⅲ', '推荐', '采用 <b>SRS‑Schwab 分型</b>评估畸形特征和严重程度，为方案制定提供<mark>影像学参考</mark>。')}
 <div class="side">
-{fig(2, 'x_sag', '全脊柱侧位片：SVA 与骨盆参数，PI = PT + SS。', CU, '50% 78%', 'tall')}
+{fig(3, 'x_sag', '全脊柱侧位片：SVA 与骨盆参数，PI = PT + SS。', CU, '50% 78%', 'tall')}
 <div>
 {tb(['弯型', '特点'], [
     ['<b>T</b>', '胸弯为主，腰弯 Cobb <30°'],
@@ -378,6 +378,7 @@ mark{background:linear-gradient(transparent 56%,#f4cfd2 56%);color:inherit;font-
 .fig figcaption{font-size:.74em;color:#3e3b37;line-height:1.5;margin-top:8px}
 .fig figcaption b{color:var(--red);font-family:R}
 .fig figcaption i{display:block;font-style:normal;color:#98928a;font-size:.86em}
+.cols.c2.cb{grid-template-columns:370px 1fr}.cbn{font-size:.82em;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);line-height:1.55}.fig.cobb .fi{height:405px}.fig.cobb img{object-fit:contain;background:#111}
 .fig.flex .fi{height:var(--fh,300px)}
 .side{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
 .fig.tall .fi{height:calc(var(--fh,600px) * .9);min-height:420px;max-height:720px}
