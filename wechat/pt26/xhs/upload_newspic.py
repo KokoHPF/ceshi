@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理⑩｜体态背面看：长短腿、足外翻"
+TITLE = "下肢体态评估②｜背面观：骨盆、髋与跟骨"
 
 CONTENT = """门诊里常听人说：两条腿好像不一样长，裤脚总是一边拖地；站着时膝盖往里转，脚尖却朝前；鞋底总是内侧先磨平。从背后看，这些线索往往更清楚。
 

@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理⑥｜髋没力？髋部力量怎么练"
+TITLE = "下肢力量训练①｜髋关节周围肌力"
 
 CONTENT = """门诊里常听人说：脚踝崴了之后，养了一阵，结果腰和另一条腿也跟着不舒服；膝盖有问题，却被要求练臀部，心里犯嘀咕。手法放松之后，力量跟不上，问题往往还会回来。
 

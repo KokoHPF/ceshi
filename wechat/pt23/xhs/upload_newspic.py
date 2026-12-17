@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理⑦｜膝盖不稳，先把腿练有力"
+TITLE = "下肢力量训练②｜膝关节周围肌力"
 
 CONTENT = """门诊里常听人说：膝盖不舒服，上下楼、从椅子上站起来都费劲；膝关节术后腿总是伸不直，蹲下去就不敢起来。放松做完舒服几天，腿上没劲，问题又回来了。
 

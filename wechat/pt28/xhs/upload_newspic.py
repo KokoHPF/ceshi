@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理⑫｜做完有没有用，怎么测"
+TITLE = "下肢疗效评估｜疼痛、活动度与功能量表"
 
 CONTENT = """门诊里常听人说：推揉完觉得松快了不少，可过两天又回到老样子；拉伸做了一个月，也说不清到底有没有进步。有没有效，靠感觉不够，得先定目标、再选对测量。
 

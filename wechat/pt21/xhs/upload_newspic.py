@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理⑤｜反复崴脚、脚跟疼"
+TITLE = "常见肌肉问题手法处理⑤｜踝关节与足部"
 
 CONTENT = """门诊里常听人说：崴了脚以为几天就好，结果大半年还在反复；早上刚下床一脚踩下去，脚跟像被扎了一下。也有人跟腱一跑就疼，脚踝蹲不下去，或者扁平足、高弓足站久了脚累。
 

@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理③｜小腿抽筋、胫骨内侧疼"
+TITLE = "常见肌肉问题手法处理③｜小腿与胫骨前侧"
 
 CONTENT = """门诊里常听人说：跑完步小腿硬得像石头，第二天下楼都疼。也有人半夜小腿抽筋疼醒，或者胫骨内侧一跑就疼，歇几天好了，一跑又犯。
 

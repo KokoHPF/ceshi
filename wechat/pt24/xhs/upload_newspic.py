@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "手法处理⑧｜总崴脚？练踝的力量和平衡"
+TITLE = "下肢力量训练③｜踝关节肌力与平衡"
 
 CONTENT = """门诊里常听人说：脚崴过一次，后来总是反复崴；拆了石膏走路发飘，单腿站不了几秒；小腿半夜抽筋，一抽就是好几分钟。脚踝光放松不够，力量和平衡也得跟上。
 
