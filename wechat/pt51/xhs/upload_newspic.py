@@ -16,7 +16,7 @@ import uuid
 HERE = pathlib.Path(__file__).parent
 API = "https://api.weixin.qq.com/cgi-bin"
 
-TITLE = "2026痛风诊治指南｜要点速览"
+TITLE = "《中国痛风诊治指南》2026解读"
 
 CONTENT = """门诊里常听人说：痛风不痛了，药是不是就能停？尿酸降到多少才算好？啤酒不喝了，饮料还能喝吗？《中国痛风诊治指南（2026）》围绕 11 个临床问题给出了新推荐，这里整理成一套速查卡。
 

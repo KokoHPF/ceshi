@@ -116,7 +116,7 @@ FIGS = {
  'hand': ('r_hand', '<b>真实病例 · 痛风石</b>　尿酸长期偏高，尿酸盐在手指关节周围沉积，形成多个大小不一的结节。<i>Pan Afr Med J 2015;22:132 · CC BY</i>', '50% 55%'),
  'feet': ('r_feet', '<b>真实病例 · 痛风石</b>　多年未规范管理，双足大脚趾根部形成巨大痛风石，关节明显变形。<i>Pan Afr Med J 2015;22:132 · CC BY</i>', '50% 62%'),
 }
-_fi = FIGS[os.environ.get('IMG', 'gillray')]
+_fi = FIGS[os.environ.get('IMG', 'duo_hand')]
 if isinstance(_fi[0], tuple):
     FIG = ('<figure class="ed-fig real"><div class="duo">' + ''.join(
         f'<div><img src="{img(n)}" style="object-position:{pos}"><em>{lab}</em></div>' for n, lab, pos in _fi[0])
@@ -141,7 +141,7 @@ COVERS['C2'] = ('cover ed', f"""
 {FIG}
 <div class="ed-grid g4">{QG}<div class="all"><b>18</b><span>张速查卡</span></div></div>
 <div class="ed-foot">内容依据《中国痛风诊治指南（2026）》，中华内科杂志 2026;65(12):1317-1345 · 非原文转载，仅供交流参考，如有侵权请联系删除</div>""")
-CARDS.append(COVERS[os.environ.get('COVER', 'C1')])
+CARDS.append(COVERS[os.environ.get('COVER', 'C2')])
 
 # ================= 1 背景 =================
 page(0, '为什么要更新指南', '<b>年轻化、复发率高、合并症多</b>，是我国痛风的三个突出特点', f'''
@@ -372,8 +372,8 @@ b{font-weight:700}
 .ed-top{display:flex;justify-content:space-between;font-size:22px;color:#77736b;letter-spacing:2px}
 .ed-top span:first-child{color:var(--rd);font-weight:700;letter-spacing:6px}
 .ed-rule{height:3px;background:var(--ink2);margin-top:18px;box-shadow:0 6px 0 -2px var(--paper),0 7px 0 -2px var(--ink2)}
-.ed-title{font-family:SR;font-weight:900;font-size:90px;line-height:1.15;letter-spacing:-2px;margin:58px 0 0 -30px;white-space:nowrap}
-.ed-sub{font-family:SR;font-weight:600;font-size:46px;margin-top:16px;letter-spacing:2px;color:#3a3833}
+.ed-title{font-family:SR;font-weight:900;font-size:90px;line-height:1.15;letter-spacing:-2px;margin:58px 0 0;white-space:nowrap;text-align:center}
+.ed-sub{font-family:SR;font-weight:600;font-size:46px;margin-top:16px;letter-spacing:2px;color:#3a3833;text-align:center}
 .ed-sub b{font-family:SR;font-weight:900;color:var(--rd);font-size:58px;margin-right:4px;letter-spacing:0}
 .ed-dek{font-size:30px;line-height:1.6;color:#5e5a52;margin-top:30px;padding-top:26px;border-top:1px solid var(--hair)}
 .ed-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--ink2)}
