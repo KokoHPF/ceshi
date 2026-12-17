@@ -106,6 +106,15 @@ COVERS = {
 {FOOT}'''),
 }
 
+FIGS = {
+ 'gillray': ('gillray', '<b>《痛风的降临》</b>　19 世纪英国讽刺画：大鱼大肉、美酒当前，魔鬼用火钳夹住了他的脚。<i>Wellcome Collection · CC BY 4.0</i>', '50% 70%'),
+ 'foot': ('w_foot', '<b>《痛风》</b>　1835 年英国版画：红肿的脚上趴着一只魔鬼，獠牙咬进大脚趾根部——痛风好发的第一跖趾关节。<i>Wellcome Collection · 公有领域</i>', '50% 45%'),
+ 'joint': ('w_joint', '<b>痛风关节病变图谱</b>　19 世纪意大利彩色解剖版画，描绘尿酸盐沉积对关节软骨和骨的破坏。<i>Wellcome Collection · 公有领域</i>', '50% 30%'),
+ 'garrod': ('w_garrod', '<b>加罗德发现尿酸</b>　19 世纪中叶，英国医学家 A. B. Garrod 证实痛风与血中尿酸升高有关。<i>Wellcome Collection · 公有领域</i>', '50% 40%'),
+}
+_fi = FIGS[os.environ.get('IMG', 'gillray')]
+FIG = f'<figure class="ed-fig"><img src="{img(_fi[0])}" style="object-position:{_fi[2]}"><figcaption>{_fi[1]}</figcaption></figure>'
+
 QG = ''.join(f'<div><b>{i+1:02d}</b><span>{q}</span></div>' for i, q in enumerate(QS))
 TOPLINE = '<div class="ed-top"><span>指南解读</span><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span></div>'
 TITLE = '<div class="ed-title">《中国痛风诊治指南》</div><div class="ed-sub"><b>2026</b> 版 · 要点解读</div>'
@@ -120,7 +129,7 @@ COVERS['C2'] = ('cover ed', f"""
 {TOPLINE}
 <div class="ed-rule"></div>
 {TITLE}
-<figure class="ed-fig"><img src="{img('gillray')}"><figcaption><b>《痛风的降临》</b>　19 世纪英国讽刺画：大鱼大肉、美酒当前，魔鬼用火钳夹住了他的脚。<i>Wellcome Collection · CC BY 4.0</i></figcaption></figure>
+{FIG}
 <div class="ed-grid g4">{QG}<div class="all"><b>18</b><span>张速查卡</span></div></div>
 <div class="ed-foot">内容依据《中国痛风诊治指南（2026）》，中华内科杂志 2026;65(12):1317-1345 · 非原文转载，仅供交流参考，如有侵权请联系删除</div>""")
 CARDS.append(COVERS[os.environ.get('COVER', 'C1')])
