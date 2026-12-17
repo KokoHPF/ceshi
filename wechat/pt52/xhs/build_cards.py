@@ -88,7 +88,7 @@ page('BACKGROUND', '背景', '一种"上了年纪才出现"的侧弯', '成年�
 # ============================ 03 诊断标准 ============================
 page('DIAGNOSIS', '诊断', '诊断：影像 + 症状，缺一不可', '以影像学退变证据为核心客观标准', f'''
 {rec(1, 'Ⅲ', '推荐', '影像需<b>同时满足</b>：① 站立位正位 X 线冠状面 <span class="r">Cobb 角 ≥ 10°</span>；② CT/MRI/X 线显示<mark>至少两项退变特征</mark>。并结合临床症状共同判定。')}
-{cols(fig(1, 'x_cobb', '75 岁男性退行性腰椎侧弯：L1 上终板与 L5 下终板连线（黄线）的夹角即 Cobb 角，本例 14.3°。', SR, '50% 50%', 'cobb'),
+{cols(fig(1, 'x_cobb2', 'Cobb 角测量：找到顶椎上、下方倾斜角度极大的端椎，沿上端椎上终板、下端椎下终板各画一条线，再各作垂线，两垂线的夹角即 Cobb 角。', '', '50% 50%', 'cobb'),
       key('四类退变特征（满足 ≥2 项）', '<ol class="ol"><li>椎间隙高度<b>两侧不对称</b></li><li>关节突<b>不对称增生/退变</b></li><li>终板 <b>Modic 改变</b>（Ⅰ~Ⅲ型）</li><li>椎体间<b>侧方滑移</b></li></ol><p class="small" style="margin-top:10px">症状才是区分"单纯影像退变"与"需要干预"的关键。</p><p class="cbn">单纯 Cobb 角增大而无退变证据，<b class="r">要警惕其他原因</b>：滑脱或椎间盘突出继发的代偿性侧弯、陈旧骨折畸形等。年龄并非绝对标准。</p>'), cls='cb')}
 {tb(['鉴别', '退行性侧弯', '成年期进展的青少年特发性侧弯'], [
     ['起病', '<b>>50 岁</b>，成年后新发', '青少年期已存在'],
@@ -378,7 +378,7 @@ mark{background:linear-gradient(transparent 56%,#f4cfd2 56%);color:inherit;font-
 .fig figcaption{font-size:.74em;color:#3e3b37;line-height:1.5;margin-top:8px}
 .fig figcaption b{color:var(--red);font-family:R}
 .fig figcaption i{display:block;font-style:normal;color:#98928a;font-size:.86em}
-.cols.c2.cb{grid-template-columns:370px 1fr}.cbn{font-size:.82em;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);line-height:1.55}.fig.cobb .fi{height:405px}.fig.cobb img{object-fit:contain;background:#111}
+.cols.c2.cb{grid-template-columns:370px 1fr}.cbn{font-size:.82em;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);line-height:1.55}.fig.cobb .fi{height:370px}.fig.cobb img{object-fit:contain;background:#111}
 .fig.flex .fi{height:var(--fh,300px)}
 .side{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
 .fig.tall .fi{height:calc(var(--fh,600px) * .9);min-height:420px;max-height:720px}
