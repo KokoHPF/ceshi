@@ -105,7 +105,25 @@ COVERS = {
 <div class="cv-ill">{SVG_JOINT}<p>痛风的本质：<b>尿酸盐晶体</b> 在关节内沉积，诱发炎症。<br>好发于 <b>第一跖趾关节</b>（大脚趾根部）。</p></div>
 {FOOT}'''),
 }
-CARDS.append(COVERS[os.environ.get('COVER', 'A')])
+
+QG = ''.join(f'<div><b>{i+1:02d}</b><span>{q}</span></div>' for i, q in enumerate(QS))
+TOPLINE = '<div class="ed-top"><span>指南解读</span><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span></div>'
+TITLE = '<div class="ed-title">《中国痛风诊治指南》</div><div class="ed-sub"><b>2026</b> 版 · 要点解读</div>'
+COVERS['C1'] = ('cover ed', f"""
+{TOPLINE}
+<div class="ed-rule"></div>
+{TITLE}
+<p class="ed-dek">11 个临床问题，逐条拆解推荐意见与证据等级。<br>从诊断、急性发作，到降尿酸与长期管理。</p>
+<div class="ed-grid">{QG}<div class="all"><b>18</b><span>张速查卡</span></div></div>
+<div class="ed-foot">内容依据《中国痛风诊治指南（2026）》，中华内科杂志 2026;65(12):1317-1345 · 非原文转载，仅供交流参考，如有侵权请联系删除</div>""")
+COVERS['C2'] = ('cover ed', f"""
+{TOPLINE}
+<div class="ed-rule"></div>
+{TITLE}
+<figure class="ed-fig"><img src="{img('gillray')}"><figcaption><b>《痛风的降临》</b>　19 世纪英国讽刺画：大鱼大肉、美酒当前，魔鬼用火钳夹住了他的脚。<i>Wellcome Collection · CC BY 4.0</i></figcaption></figure>
+<div class="ed-grid g4">{QG}<div class="all"><b>18</b><span>张速查卡</span></div></div>
+<div class="ed-foot">内容依据《中国痛风诊治指南（2026）》，中华内科杂志 2026;65(12):1317-1345 · 非原文转载，仅供交流参考，如有侵权请联系删除</div>""")
+CARDS.append(COVERS[os.environ.get('COVER', 'C1')])
 
 # ================= 1 背景 =================
 page(0, '为什么要更新指南', '<b>年轻化、复发率高、合并症多</b>，是我国痛风的三个突出特点', f'''
@@ -327,6 +345,36 @@ b{font-weight:700}
 .cvD{background:linear-gradient(180deg,#fff 0%,#f5f5f7 100%)}
 .cv-ill{margin-top:30px;background:#fff;border-radius:36px;padding:20px 20px 28px;box-shadow:0 2px 16px rgba(0,0,0,.05);text-align:center}
 .cv-ill svg{width:100%;height:auto}.cv-ill p{font-size:28px;color:var(--sub);line-height:1.5;margin-top:6px}.cv-ill p b{color:var(--ink)}
+
+@font-face{font-family:SR;src:url(file://{FONTS}/NotoSerifSC-Black.otf);font-weight:900}
+@font-face{font-family:SR;src:url(file://{FONTS}/NotoSerifSC-Bold.otf);font-weight:700}
+@font-face{font-family:SR;src:url(file://{FONTS}/NotoSerifSC-SemiBold.otf);font-weight:600}
+.ed{--paper:#f5f3ee;--ink2:#1f1e1c;--rd:#b3322a;--hair:#dcd7cc;background:var(--paper);color:var(--ink2);padding:64px 72px 44px;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ed-top{display:flex;justify-content:space-between;font-size:22px;color:#77736b;letter-spacing:2px}
+.ed-top span:first-child{color:var(--rd);font-weight:700;letter-spacing:6px}
+.ed-rule{height:3px;background:var(--ink2);margin-top:18px;box-shadow:0 6px 0 -2px var(--paper),0 7px 0 -2px var(--ink2)}
+.ed-title{font-family:SR;font-weight:900;font-size:90px;line-height:1.15;letter-spacing:-2px;margin:58px 0 0 -30px;white-space:nowrap}
+.ed-sub{font-family:SR;font-weight:600;font-size:46px;margin-top:16px;letter-spacing:2px;color:#3a3833}
+.ed-sub b{font-family:SR;font-weight:900;color:var(--rd);font-size:58px;margin-right:4px;letter-spacing:0}
+.ed-dek{font-size:30px;line-height:1.6;color:#5e5a52;margin-top:30px;padding-top:26px;border-top:1px solid var(--hair)}
+.ed-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--ink2)}
+.ed-grid div{padding:34px 18px 34px 0;border-bottom:1px solid var(--hair)}
+.ed-grid div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--hair)}
+.ed-grid b{display:block;font-family:SR;font-weight:900;font-size:46px;color:var(--rd);line-height:1.1}
+.ed-grid span{font-size:28px;font-weight:700;color:var(--ink2)}
+.ed-grid .all{background:var(--ink2)}.ed-grid .all b{color:#f5f3ee}.ed-grid .all span{color:#d8d3c8;font-weight:500}
+.ed-grid.g4{grid-template-columns:repeat(4,1fr);margin-top:30px}
+.ed-grid.g4 div{padding:14px 12px 14px 0!important}
+.ed-grid.g4 div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+.ed-grid.g4 div:not(:nth-child(4n+1)){padding-left:16px!important;border-left:1px solid var(--hair)}
+.ed-grid.g4 b{font-size:32px!important}.ed-grid.g4 span{font-size:24px}
+.ed-grid .all{padding-left:16px!important}
+.ed-fig{margin-top:34px;position:relative}
+.ed-fig img{width:100%;height:430px;object-fit:cover;object-position:50% 70%;display:block;filter:saturate(.85) contrast(1.02)}
+.ed-fig figcaption{font-size:21px;color:#5e5a52;margin-top:12px;line-height:1.5}
+.ed-fig figcaption b{font-family:SR;color:var(--ink2)}.ed-fig figcaption i{font-style:normal;color:#9a958b;margin-left:10px;font-size:17px}
+.ed-foot{position:absolute;left:72px;right:72px;bottom:36px;font-size:17px;color:#8f8a80;line-height:1.5;border-top:1px solid var(--hair);padding-top:12px}
 '''.replace('{FONTS}', FONTS)
 total = len(CARDS)
 html = '<!doctype html><html><head><meta charset="utf-8"><style>' + CSS + '</style></head><body>'
