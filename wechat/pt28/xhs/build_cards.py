@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""常见肌肉问题的手法处理 ⑫ 怎么判断有没有效 —— 图文卡片（1080×1440）。
+"""下肢疗效评估 怎么判断有没有效 —— 图文卡片（1080×1440）。
 内容整理自 简·约翰逊（Jane Johnson）《下肢软组织疗法》（Soft Tissue Therapy for the Lower Limb, Human Kinetics 2025）第 2 章。
 照片为原书图按图框裁切、未改动（本章图中无英文标注）。
 用法：python3 build_cards.py <work> <fonts> <out>，再 node render.js <out>/cards.html <out>"""
@@ -53,7 +53,7 @@ NUM = '一二三四五六七八九'
 def page(si, title, dek, inner):
     sec = f'{NUM[si]}　{SECS[si]}' if si is not None else '本期小结'
     CARDS.append(('', f'''
-<header class="mast"><span class="brand">常见肌肉问题的手法处理<em>⑫</em></span><span class="issue">怎么判断有没有效</span></header>
+<header class="mast"><span class="brand">下肢疗效评估<em></em></span><span class="issue">怎么判断有没有效</span></header>
 <div class="rule2"></div>
 <div class="sec">{sec}</div>
 <h1>{title}</h1>
@@ -70,8 +70,8 @@ def nprs(mark=None):
 CARDS.append(('cover', f'''
 <div class="cv-band">
   <div class="cv-series">下肢软组织疗法 · 精读系列</div>
-  <div class="cv-head"><div class="cv-title">常见肌肉问题的<br>手法处理</div><div class="cv-no"><small>第</small>12<small>期</small></div></div>
-  <div class="cv-topic">怎么判断有没有效</div>
+  <div class="cv-head"><div class="cv-title">下肢<br>疗效评估</div></div>
+  <div class="cv-topic">疼痛、活动度与功能量表</div>
 </div>
 <div class="cv-panel">
   <div class="cv-q"><b>做完手法，</b>怎么知道<mark>有没有用</mark>？</div>

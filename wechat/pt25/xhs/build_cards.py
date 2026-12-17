@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""常见肌肉问题的手法处理 ⑨ 体态评估·正面 —— 图文卡片（1080×1440）。
+"""下肢体态评估① 体态评估·正面 —— 图文卡片（1080×1440）。
 内容整理自 简·约翰逊（Jane Johnson）《下肢软组织疗法》（Soft Tissue Therapy for the Lower Limb, Human Kinetics 2025）第 1 章。
 照片为原书图按图框裁切、未改动（本章图中无英文标注）。
 用法：python3 build_cards.py <work> <fonts> <out>，再 node render.js <out>/cards.html <out>"""
@@ -53,7 +53,7 @@ NUM = '一二三四五六七八九'
 def page(si, title, dek, inner):
     sec = f'{NUM[si]}　{SECS[si]}' if si is not None else '本期小结'
     CARDS.append(('', f'''
-<header class="mast"><span class="brand">常见肌肉问题的手法处理<em>⑨</em></span><span class="issue">体态评估·正面</span></header>
+<header class="mast"><span class="brand">下肢体态评估<em>①</em></span><span class="issue">正面观</span></header>
 <div class="rule2"></div>
 <div class="sec">{sec}</div>
 <h1>{title}</h1>
@@ -66,8 +66,8 @@ def page(si, title, dek, inner):
 CARDS.append(('cover', f'''
 <div class="cv-band">
   <div class="cv-series">下肢软组织疗法 · 精读系列</div>
-  <div class="cv-head"><div class="cv-title">常见肌肉问题的<br>手法处理</div><div class="cv-no"><small>第</small>9<small>期</small></div></div>
-  <div class="cv-topic">下肢体态评估　·　正面观</div>
+  <div class="cv-head"><div class="cv-title">下肢<br>体态评估</div><div class="cv-no"><small>第</small>1<small>期</small></div></div>
+  <div class="cv-topic">正面观　·　骨盆、膝与 Q 角</div>
 </div>
 <div class="cv-mid2">
   <div class="cv-main2"><img src="{b64('1')}"><img src="{b64('7')}"></div>
