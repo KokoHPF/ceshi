@@ -108,12 +108,21 @@ COVERS = {
 
 FIGS = {
  'gillray': ('gillray', '<b>《痛风的降临》</b>　19 世纪英国讽刺画：大鱼大肉、美酒当前，魔鬼用火钳夹住了他的脚。<i>Wellcome Collection · CC BY 4.0</i>', '50% 70%'),
- 'foot': ('w_foot', '<b>《痛风》</b>　1835 年英国版画：红肿的脚上趴着一只魔鬼，獠牙咬进大脚趾根部——痛风好发的第一跖趾关节。<i>Wellcome Collection · 公有领域</i>', '50% 45%'),
+ 'foot': ('w_foot', '<b>《痛风》</b>　1835 年英国版画：肿胀的脚上趴着一只魔鬼，獠牙咬进大脚趾根部——痛风好发的跖趾关节。<i>Wellcome Collection · 公有领域</i>', '50% 45%'),
  'joint': ('w_joint', '<b>痛风关节病变图谱</b>　19 世纪意大利彩色解剖版画，描绘尿酸盐沉积对关节软骨和骨的破坏。<i>Wellcome Collection · 公有领域</i>', '50% 30%'),
  'garrod': ('w_garrod', '<b>加罗德发现尿酸</b>　19 世纪中叶，英国医学家 A. B. Garrod 证实痛风与血中尿酸升高有关。<i>Wellcome Collection · 公有领域</i>', '50% 40%'),
+ 'duo_hand': ((('r_toe', '急性发作', '50% 35%'), ('r_hand', '痛风石', '50% 50%')), '<b>真实病例</b>　左：大脚趾根部突然又红又胀，局部发亮，是典型的急性痛风发作；右：长期高尿酸，手指关节周围长出多个痛风石。<i>左 Medicine 2024;103:e38137 · 右 Pan Afr Med J 2015;22:132 · CC BY</i>', ''),
+ 'duo_feet': ((('r_toe', '急性发作', '50% 35%'), ('r_feet', '痛风石', '50% 60%')), '<b>真实病例</b>　左：大脚趾根部突然又红又胀，是典型的急性痛风发作；右：多年未控制，双足大脚趾根部形成巨大痛风石。<i>左 Medicine 2024;103:e38137 · 右 Pan Afr Med J 2015;22:132 · CC BY</i>', ''),
+ 'hand': ('r_hand', '<b>真实病例 · 痛风石</b>　尿酸长期偏高，尿酸盐在手指关节周围沉积，形成多个大小不一的结节。<i>Pan Afr Med J 2015;22:132 · CC BY</i>', '50% 55%'),
+ 'feet': ('r_feet', '<b>真实病例 · 痛风石</b>　多年未规范管理，双足大脚趾根部形成巨大痛风石，关节明显变形。<i>Pan Afr Med J 2015;22:132 · CC BY</i>', '50% 62%'),
 }
 _fi = FIGS[os.environ.get('IMG', 'gillray')]
-FIG = f'<figure class="ed-fig"><img src="{img(_fi[0])}" style="object-position:{_fi[2]}"><figcaption>{_fi[1]}</figcaption></figure>'
+if isinstance(_fi[0], tuple):
+    FIG = ('<figure class="ed-fig real"><div class="duo">' + ''.join(
+        f'<div><img src="{img(n)}" style="object-position:{pos}"><em>{lab}</em></div>' for n, lab, pos in _fi[0])
+        + f'</div><figcaption>{_fi[1]}</figcaption></figure>')
+else:
+    FIG = f'<figure class="ed-fig{" real" if _fi[0].startswith("r_") else ""}"><img src="{img(_fi[0])}" style="object-position:{_fi[2]}"><figcaption>{_fi[1]}</figcaption></figure>'
 
 QG = ''.join(f'<div><b>{i+1:02d}</b><span>{q}</span></div>' for i, q in enumerate(QS))
 TOPLINE = '<div class="ed-top"><span>指南解读</span><span>中华内科杂志 · 2026 年第 65 卷第 12 期</span></div>'
@@ -381,6 +390,10 @@ b{font-weight:700}
 .ed-grid .all{padding-left:16px!important}
 .ed-fig{margin-top:34px;position:relative}
 .ed-fig img{width:100%;height:430px;object-fit:cover;object-position:50% 70%;display:block;filter:saturate(.85) contrast(1.02)}
+.ed-fig.real img{filter:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo>div{position:relative}
+.duo img{width:100%;height:430px;object-fit:cover;display:block}
+.duo em{position:absolute;left:14px;top:14px;font-style:normal;font-family:SR;font-size:22px;color:#fff;background:rgba(20,18,15,.62);padding:5px 14px;letter-spacing:2px}
 .ed-fig figcaption{font-size:21px;color:#5e5a52;margin-top:12px;line-height:1.5}
 .ed-fig figcaption b{font-family:SR;color:var(--ink2)}.ed-fig figcaption i{font-style:normal;color:#9a958b;margin-left:10px;font-size:17px}
 .ed-foot{position:absolute;left:72px;right:72px;bottom:36px;font-size:17px;color:#8f8a80;line-height:1.5;border-top:1px solid var(--hair);padding-top:12px}
