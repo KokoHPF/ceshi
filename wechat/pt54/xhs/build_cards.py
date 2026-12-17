@@ -79,8 +79,8 @@ CARDS.append(('cover', f'''
 <div class="cv-img"><img src="{img('cied_a')}"></div>
 <div class="cv-top"><span>专家共识解读</span><span>磁共振成像 · 2026 年第 17 卷第 11 期</span></div>
 <div class="cv-mri">MRI</div>
-<h1 class="cv-t">体内有植入物，<br>能不能做核磁？</h1>
-<p class="cv-sub">体内植入物患者 MRI 检查<br>全流程管理专家共识（2026）· 19 条推荐 + 3 份附件</p>
+<h1 class="cv-t">体内植入物患者行<br>MRI 检查全流程管理<br>专家共识（2026）<span style="color:var(--y)">解读</span></h1>
+<p class="cv-sub">19 条推荐 + 3 份附件 · 逐条看懂</p>
 <div class="cv-sym"><div>{sym('safe', 110)}<span>MR Safe</span></div><div>{sym('cond', 110)}<span>MR Conditional</span></div><div>{sym('unsafe', 110)}<span>MR Unsafe</span></div></div>
 <div class="haz cvh"></div>
 <div class="cv-stat"><div><b>19</b><span>条推荐意见</span></div><div><b>5</b><span>类标签分层</span></div><div><b>4</b><span>个场地分区</span></div><div><b>3</b><span>份附件表单</span></div></div>
@@ -483,8 +483,8 @@ mark{background:var(--y);color:inherit;font-weight:700;padding:0 4px}
 .cv-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
 .cv-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 0%,rgba(17,17,17,.2) 45%,rgba(17,17,17,0) 70%),linear-gradient(0deg,var(--k) 0%,rgba(17,17,17,0) 30%)}
 .cv-top{position:relative;display:flex;justify-content:space-between;font-size:21px;font-weight:700;letter-spacing:3px;color:var(--y);border-bottom:4px solid var(--y);padding-bottom:14px}
-.cv-mri{position:relative;font-size:300px;font-weight:900;line-height:.86;letter-spacing:-14px;color:var(--y);margin-top:44px}
-.cv-t{position:relative;font-size:90px;font-weight:900;line-height:1.12;letter-spacing:-3px;margin-top:30px}
+.cv-mri{position:relative;font-size:220px;font-weight:900;line-height:.86;letter-spacing:-10px;color:var(--y);margin-top:36px}
+.cv-t{position:relative;font-size:76px;font-weight:900;line-height:1.12;letter-spacing:-3px;margin-top:30px}
 .cv-sub{position:relative;font-size:30px;color:#cfcfcf;margin-top:22px;line-height:1.45}
 .cv-sym{position:relative;display:flex;gap:46px;margin-top:40px}
 .cv-sym>div{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:22px;font-weight:700}
