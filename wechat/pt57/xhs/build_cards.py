@@ -11,7 +11,7 @@ WORK, FONTS, OUT = sys.argv[1:4]
 P = lambda x: Image.open(os.path.join(WORK, f'{x}.jpg')).convert('RGB')
 
 d = Deck(series='咳嗽指南', source='中华医学会呼吸病学分会 · 中华结核和呼吸杂志 2026;49(12)',
-         theme={'cover_tag': '指南干货', 'account': '骨科小黄'}, fonts_dir=FONTS)
+         theme={'cover_tag': '指南干货', 'account': '骨科康复小黄'}, fonts_dir=FONTS)
 d.cover(['咳嗽诊治指南', '（2026年版）解读'], kicker='中华结核和呼吸杂志 2026 · 呼吸病学分会',
         subtitle='28 个临床问题 · 28 条推荐 · 一次看懂',
         photos=[(P('cv_body'), '咳嗽反射'), (P('nasal_b'), '鼻后滴流'), (P('cv_airway'), '咳嗽高敏感')],
