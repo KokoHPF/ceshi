@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跟腱拉力答复要点</title>
+<meta name="claude:search" content="A Chinese-language briefing on estimating Achilles tendon force: how it is computed with OpenSim or AnyBody, literature reference values in body weights, and whether static calf stretching on an inclined force plate can be quantified. Includes a live free-body diagram of a foot on a tilted plate with a calculator for ankle moment, tendon force and tendon stress, plus a screen-recording script and reference list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071d27);--ink:light-dark(#10232d,#e6f0f4);--mut:light-dark(#4d626d,#9fb6c1);--band:light-dark(#0b4f6c,#0b4f6c);--panel:light-dark(#eef5f8,#0d2a37);--line:light-dark(#c9d9e0,#24475a);--acc:#ff5a36;--tendon:light-dark(#b8860b,#f2c14e);--bone:light-dark(#dfe7ea,#2b4a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 18px;font-weight:700}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ans li{border-top:2px solid rgba(255,255,255,.5);padding-top:10px;font-size:15.5px}
+.ans b{display:block;font-size:17px;margin-bottom:4px}
+.ans .yes{color:#ffd2c7}
+nav.scroll{display:flex;gap:8px;padding-top:22px;white-space:nowrap}
+nav a{color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.15)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 8px}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{max-width:70ch}
+.lead{color:var(--mut);margin:0 0 20px}
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--panel);border-radius:14px;padding:8px}
+svg{display:block;width:100%;height:auto}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.out div{background:var(--panel);border-radius:10px;padding:10px 12px}
+.out span{display:block;font-size:13px;color:var(--mut)}
+.out strong{font-size:26px;line-height:1.2}
+.out .big{grid-column:1/-1;background:var(--acc);color:#fff}
+.out .big span{color:#ffe6df}
+.out .big strong{font-size:36px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+label{font-size:13.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+label.w{grid-column:1/-1}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.f{font-size:14px;color:var(--mut);background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:12px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mut)}
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.bar .t{font-size:14.5px}
+.bar .t small{display:block;color:var(--mut);font-size:13px}
+.track{position:relative;height:30px;background:var(--panel);border-radius:6px}
+.rng{position:absolute;top:4px;bottom:4px;background:var(--band);border-radius:4px;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 6px}
+.rng.us{background:var(--acc)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-left:calc(min(190px,100%) + 12px)}
+@media(max-width:600px){.axis{margin-left:0}}
+ul.chk{padding-left:20px}
+ul.chk li{margin-bottom:6px}
+.refs li{margin-bottom:8px;font-size:14.5px}
+a{color:inherit}
+.refs a{color:var(--band)}
+:root[data-theme=dark] .refs a{color:#8fd3ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .refs a{color:#8fd3ff}}
+.warn{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:16px 0}
+footer{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <h1>斜板静态拉伸时的跟腱拉力，用测力数据加一次姿态测量就能算</h1>
+  <ul class="ans">
+   <li><b class="yes">问题三：静态数据行不行？行</b>静止时没有加速度，踝关节力矩 = 地面反力 × 它到踝关节中心的水平距离，跟腱力 ≈ 踝力矩 ÷ 跟腱力臂。不需要“运动学数据”，但需要知道踝关节中心在力台上的位置（卷尺、侧面照片或一帧静态动捕都可以）。</li>
+   <li><b>问题二：我们算出来是多少</b>要拿我们病人的结果来填。文献参考：步行约 2.7–3.95 倍体重，跑步约 4–8 倍，常见康复动作约 0.4–7.3 倍；下面有对照表。</li>
+   <li><b>问题一：录屏演示计算流程</b>按下面 7 步的脚本录，OpenSim 和 AnyBody 各一条路线，约 6–8 分钟。</li>
+  </ul>
+  <nav class="scroll" aria-label="章节">
+   <a href="#calc">计算器</a><a href="#static">静态方案</a><a href="#video">录屏脚本</a><a href="#values">参考数值</a><a href="#refs">文献</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band" id="calc">
+ <div class="in">
+  <h2>斜板拉伸跟腱拉力计算器</h2>
+  <p class="lead">改右边的数，图和结果实时更新。打开时填的是示例数值（70 kg，斜板 20°，单脚），换成病人的实测值即可。</p>
+  <div class="calc">
+   <div>
+    <div class="fig"><svg id="svg" viewBox="0 0 560 400" role="img" aria-label="斜板上足部受力示意图：地面反力、压力中心、踝关节中心、跟腱力臂"></svg></div>
+    <div class="out">
+     <div class="big"><span>跟腱拉力 F<sub>AT</sub></span><strong id="oF">–</strong></div>
+     <div><span>体重倍数</span><strong id="oBW">–</strong></div>
+     <div><span>跟腱应力</span><strong id="oS">–</strong></div>
+     <div><span>踝跖屈力矩 M</span><strong id="oM">–</strong></div>
+     <div><span>水平力臂 d（COP 在踝前方）</span><strong id="oD">–</strong></div>
+    </div>
+   </div>
+   <div>
+    <form id="f" autocomplete="off">
+     <label>体重 (kg)<input id="mass" type="number" step="0.1" value="70"></label>
+     <label>测力方式<select id="mode"><option value="plate">三维测力台（有 Fz）</option><option value="mat">足底压力板（只有法向力）</option></select></label>
+     <label id="lFz">该脚竖直反力 Fz (N)<input id="fz" type="number" step="1" value="343"></label>
+     <label id="lFn" hidden>压力板法向合力 N (N)<input id="fn" type="number" step="1" value="322"></label>
+     <label>斜板倾角 θ (°，脚尖朝上)<input id="th" type="number" step="0.5" value="20"></label>
+     <label>水平剪力 Fx (N，向前为正)<input id="fx" type="number" step="1" value="0"></label>
+     <label>COP 距足跟后缘 s (cm，沿板面)<input id="s" type="number" step="0.1" value="12"></label>
+     <label>足跟后缘到踝中心 a (cm，沿板面)<input id="a" type="number" step="0.1" value="6"></label>
+     <label>踝中心离板面高度 h (cm)<input id="h" type="number" step="0.1" value="8"></label>
+     <label>跟腱力臂 r (cm)<input id="r" type="number" step="0.1" value="4.5"></label>
+     <label>小腿三头肌承担比例 (%)<input id="k" type="number" step="1" value="100"></label>
+     <label>跟腱横截面积 CSA (mm²)<input id="csa" type="number" step="1" value="60"></label>
+    </form>
+    <div class="f" id="eq"></div>
+    <p class="note">示例数值仅作演示。踝中心取内外踝尖连线中点；a、h 用卷尺在病人身上量，s 直接读力台 COP。压力板只测法向力时按 Fz ≈ N / cosθ 换算（静止站立时单脚反力近似竖直）。比例填 100% 得到上限估计，因为腓骨长短肌、胫骨后肌、趾长屈肌也分担一部分跖屈力矩。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="static">
+ <div class="in">
+  <h2>问题三：静态牵拉能算，缺的不是“运动”而是“姿态”</h2>
+  <div class="two">
+   <div>
+    <p>逆向动力学的完整式子是 M = 外力矩 + 惯性项。站在斜板上保持拉伸时，脚和小腿基本不动，惯性项接近 0，剩下的就是一个静力平衡：</p>
+    <p class="f" style="margin-top:0">M<sub>踝</sub> = F<sub>z</sub>·d + F<sub>x</sub>·|z|　（足部自重约 1 kg，力矩 &lt; 0.5 N·m，可忽略）<br>d = (s − a)·cosθ + h·sinθ　　z = (s − a)·sinθ − h·cosθ<br>F<sub>AT</sub> = M<sub>踝</sub> × 比例 ÷ r　　σ = F<sub>AT</sub> ÷ CSA</p>
+    <p>所以动作捕捉的作用只是给出踝关节中心相对力台的位置和踝角。静止时这些量只要测一次：</p>
+    <ul class="chk">
+     <li><b>最简单</b>：卷尺量 a（足跟后缘到内外踝中点）和 h（踝中心高度），斜板角度已知，COP 从力台读。</li>
+     <li><b>更直观</b>：侧面拍一张照片（画面里放已知长度的标尺），用 ImageJ 直接量踝中心到 COP 的水平距离 d。</li>
+     <li><b>最规范</b>：用动捕采一帧静态标定（我们做步态本来就有），把这一帧当作整个保持期的姿态，送进 OpenSim / AnyBody 做逆向动力学。</li>
+    </ul>
+    <p>Orishimo 等用测力计测被动背伸时的跖屈力矩，再除以跟腱力臂换算跟腱力，和我们的思路相同 [10]；Yeh 等对离心和重负荷训练也用“逆向动力学踝力矩 ÷ MRI 测得的力臂”来算跟腱力 [8]。</p>
+   </div>
+   <div>
+    <h3 style="margin-top:0">做成“精确量化”要注意的几点</h3>
+    <ul class="chk">
+     <li><b>取稳定段的平均。</b>每次保持 20–30 s，取 COP 稳定的中间段算均值 ± 标准差，报告每个病人每个角度的值。</li>
+     <li><b>手扶墙不影响结果。</b>我们用的是力台实测的脚底反力，不是假设等于体重，所以扶手、扶墙都没关系，只是 Fz 会变小。</li>
+     <li><b>算出的是“净跖屈力矩”。</b>它包含肌肉主动收缩和被动牵拉张力，拉伸时跟腱受力主要来自被动张力，这正是我们要的量。如果胫骨前肌同时收缩（共收缩），结果会偏低；建议同步贴小腿表面肌电确认是否放松。</li>
+     <li><b>力臂是最大误差来源。</b>不同文献的力臂-角度公式算出的跟腱力差异明显 [11]；收缩时力臂还会变大 [12][13]。条件允许就用超声 / MRI / X 线逐人测，不行就用 OpenSim 模型在该踝角下的力臂，并在论文里写明。</li>
+     <li><b>直腿 vs 屈膝要分开。</b>静力平衡只能给出跟腱总力，分不出腓肠肌和比目鱼肌各占多少；要分就得用肌肉骨骼模型的静态优化或肌电驱动模型 [7][15]。</li>
+     <li><b>应力需要 CSA。</b>“跟腱应力”= 力 ÷ 横截面积，CSA 用超声在跟腱中段测，个体差异大，不建议用固定值。</li>
+     <li><b>想验证可以用剪切波张力测量。</b>这是一种无创直接测跟腱载荷的方法，可在小样本上和我们的估算对照 [5][6]。</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="video">
+ <div class="in">
+  <h2>问题一：录屏按 7 步讲，从原始数据讲到跟腱力曲线</h2>
+  <p class="lead">建议用 OBS 录 1080p，每一步先展示输入文件，再点运行，最后展示输出。两条路线选我们实际用的那条录。</p>
+  <div class="two">
+   <div>
+    <h3>OpenSim 路线</h3>
+    <ol class="steps">
+     <li><b>数据导出：</b>C3D → 标记点 .trc + 地面反力 .mot，说明坐标系转换（OpenSim 是 Y 轴朝上）和滤波截止频率。</li>
+     <li><b>缩放 Scale：</b>用静态标定帧缩放模型（如 gait2392 或 Rajagopal 全身模型 [2]），展示标记点误差。</li>
+     <li><b>逆向运动学 IK：</b>得到踝、膝、髋角度曲线。</li>
+     <li><b>逆向动力学 ID：</b>外部载荷文件把 GRF 加到 calcn 上，得到 ankle_angle_moment。</li>
+     <li><b>方法 A（简化）：</b>用 Analyze → MuscleAnalysis 导出比目鱼肌 / 腓肠肌在踝关节的力臂，F<sub>AT</sub> = 踝力矩 ÷ 力臂。</li>
+     <li><b>方法 B（肌肉级）：</b>Static Optimization，把 soleus + med_gas + lat_gas 三块肌力相加即跟腱力。两种方法的峰值通常只差约 4–5%，但支撑早期差得多 [4]。</li>
+     <li><b>归一化与输出：</b>除以体重得到倍体重，除以 CSA 得到应力，展示峰值和整条曲线。</li>
+    </ol>
+   </div>
+   <div>
+    <h3>AnyBody 路线</h3>
+    <ol class="steps">
+     <li><b>导入：</b>AMMR 的 MoCap 模型读入 C3D，设置标记点映射和力台。</li>
+     <li><b>参数辨识：</b>运行 Parameter identification，用标记点优化缩放身体尺寸。</li>
+     <li><b>运动学分析：</b>运行 Kinematics，检查标记点残差。</li>
+     <li><b>逆向动力学：</b>运行 InverseDynamics（肌肉募集准则用默认的二次 / 多项式）。</li>
+     <li><b>取跟腱力：</b>AMMR 里比目鱼肌和腓肠肌被拆成多束，把这些束的肌腱力 Ft 相加，就是跟腱力。</li>
+     <li><b>对照：</b>同时导出踝关节力矩，用“力矩 ÷ 力臂”交叉验证。AnyBody 和 OpenSim 在小腿三头肌上本身就有差异 [3]，需要说明用的是哪套模型。</li>
+     <li><b>归一化与输出：</b>同左。</li>
+    </ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="values">
+ <div class="in">
+  <h2>问题二：文献里跟腱力在 0.4 到 10 倍体重之间，看动作而定</h2>
+  <p class="lead">把我们病人的结果（峰值，倍体重，均值 ± 标准差）填进最后一行，就能直接和文献对照。数值都来自逆向动力学 / 肌肉骨骼模型或剪切波张力测量，方法不同，不能完全等同比较。</p>
+  <div class="bars" id="bars"></div>
+  <div class="axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10 倍体重</span></div>
+  <div class="warn">
+   <p style="margin:0">“长模”这组病人的具体数值需要用我们自己的计算结果回答。汇报时建议同时给出：峰值跟腱力（N 和倍体重）、对应时刻的踝角、所用力臂、CSA 与应力（MPa），以及计算方法（简化法还是静态优化）。如果“长模”指的是常模 / 正常对照组，就和文献的健康人数值放在一起比。</p>
+  </div>
+  <p class="note">应变参考：步行约 3.1%，3–5 m/s 跑步约 6.5–7.9%，负重提踵约 5.8–6.9%（平均应变）[9]。通用模型的肌腱往往偏硬，跟腱顺应性对三头肌分力影响大于跟腱扭转 [14][16]。</p>
+ </div>
+</section>
+
+<section class="band" id="refs">
+ <div class="in">
+  <h2>参考文献</h2>
+  <ol class="refs">
+   <li>Demangeot Y, et al. The load borne by the Achilles tendon during exercise: a systematic review of normative values. Scand J Med Sci Sports 2022. <a href="https://doi.org/10.1111/sms.14242">doi:10.1111/sms.14242</a></li>
+   <li>Rajagopal A, et al. Full-body musculoskeletal model for muscle-driven simulation of human gait. IEEE TBME 2016. <a href="https://doi.org/10.1109/tbme.2016.2586891">doi:10.1109/tbme.2016.2586891</a></li>
+   <li>Trinler U, et al. Muscle force estimation in clinical gait analysis using AnyBody and OpenSim. J Biomech 2019. <a href="https://doi.org/10.1016/j.jbiomech.2019.01.045">doi:10.1016/j.jbiomech.2019.01.045</a></li>
+   <li>Kernozek TW, et al. Comparison of estimates of Achilles tendon loading from inverse dynamics and inverse dynamics-based static optimisation during running. J Sports Sci 2016. <a href="https://consensus.app/papers/details/w:00f57ff1-6855-47f7-88b9-e8563d00ecdb/">论文页面</a></li>
+   <li>Keuler EM, et al. Shear wave predictions of Achilles tendon loading during human walking. Sci Rep 2019. <a href="https://doi.org/10.1038/s41598-019-49063-7">doi:10.1038/s41598-019-49063-7</a></li>
+   <li>Reiter AJ, et al. Achilles tendon loading during running estimated via shear wave tensiometry. Med Sci Sports Exerc 2024. <a href="https://doi.org/10.1249/mss.0000000000003396">doi:10.1249/mss.0000000000003396</a></li>
+   <li>Mylle I, et al. Triceps surae muscle forces during dynamic exercises in patients with Achilles tendinopathy. Scand J Med Sci Sports 2023. <a href="https://doi.org/10.1111/sms.14444">doi:10.1111/sms.14444</a></li>
+   <li>Yeh C-H, et al. Maximum dorsiflexion increases Achilles tendon force during exercise for midportion Achilles tendinopathy. Scand J Med Sci Sports 2021. <a href="https://doi.org/10.1111/sms.13974">doi:10.1111/sms.13974</a></li>
+   <li>Devaprakash D, et al. Free Achilles tendon strain during selected rehabilitation, locomotor, jumping, and landing tasks. J Appl Physiol 2022. <a href="https://doi.org/10.1152/japplphysiol.00662.2021">doi:10.1152/japplphysiol.00662.2021</a></li>
+   <li>Orishimo KF, et al. Effect of knee flexion angle on Achilles tendon force and ankle joint plantarflexion moment during passive dorsiflexion. J Foot Ankle Surg 2008. <a href="https://doi.org/10.1053/j.jfas.2007.10.008">doi:10.1053/j.jfas.2007.10.008</a></li>
+   <li>Holzer D, et al. Considerations on the human Achilles tendon moment arm for in vivo triceps surae muscle–tendon unit force estimates. Sci Rep 2020. <a href="https://doi.org/10.1038/s41598-020-76625-x">doi:10.1038/s41598-020-76625-x</a></li>
+   <li>Maganaris CN, et al. Changes in Achilles tendon moment arm from rest to maximum isometric plantarflexion. J Physiol 1998. <a href="https://consensus.app/papers/details/w:af07e47e-10d5-4d51-b1a3-4a418dd57ec7/">论文页面</a></li>
+   <li>Franz JR, et al. Ankle rotation and muscle loading effects on the calcaneal tendon moment arm. Ann Biomed Eng 2018. <a href="https://doi.org/10.1007/s10439-018-02162-4">doi:10.1007/s10439-018-02162-4</a></li>
+   <li>Mylle I, et al. Achilles tendon compliance influences tendon loading more than Achilles tendon twist in Achilles tendinopathy. Front Bioeng Biotechnol 2024. <a href="https://doi.org/10.3389/fbioe.2024.1399611">doi:10.3389/fbioe.2024.1399611</a></li>
+   <li>Pizzolato C, et al. Targeted Achilles tendon training and rehabilitation using personalized and real-time multiscale models. Front Bioeng Biotechnol 2020. <a href="https://consensus.app/papers/details/w:efdea344-fa96-497c-8f30-9ca3adb75113/">论文页面</a></li>
+   <li>Cop CP, et al. The simultaneous model-based estimation of joint, muscle, and tendon stiffness is highly sensitive to the tendon force-strain relationship. IEEE TBME 2023. <a href="https://doi.org/10.1109/tbme.2023.3324485">doi:10.1109/tbme.2023.3324485</a></li>
+   <li>Sancho I, et al. Achilles tendon forces and pain during common rehabilitation exercises in male runners with Achilles tendinopathy. Phys Ther Sport 2023. <a href="https://doi.org/10.1016/j.ptsp.2023.01.002">doi:10.1016/j.ptsp.2023.01.002</a></li>
+   <li>Kim TH, et al. Comparison of two static stretching techniques for the triceps surae: wall and inclined board stretchings. Ann Rehabil Med 2020. <a href="https://doi.org/10.5535/arm.2020.44.2.125">doi:10.5535/arm.2020.44.2.125</a></li>
+  </ol>
+  <footer>文献检索来自 Consensus 和 PubMed，2026 年 12 月。计算器的公式适用于静止保持阶段；有明显动作（提踵、离心下落）时必须用完整的逆向动力学。</footer>
+ </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const bars=[
+ {t:"步行（健康人）",n:"系统综述 [1]",lo:2.7,hi:3.95},
+ {t:"跑步（健康人）",n:"系统综述 [1]",lo:4.15,hi:7.71},
+ {t:"跑步（剪切波实测）",n:"2.7–4.5 m/s [6]",lo:8.2,hi:10.1},
+ {t:"康复力量训练",n:"不同动作 [1]",lo:0.41,hi:7.3},
+ {t:"跟腱病：提踵、步行",n:"男性跑者 [17]",lo:1.10,hi:2.76},
+ {t:"跟腱病：跑、跳、单腿跳",n:"男性跑者 [17]",lo:5.13,hi:6.35},
+ {t:"斜板静态拉伸（计算器）",n:"上面计算器的当前结果",lo:0,hi:0,us:1}
+];
+const X=v=>Math.max(0,Math.min(100,v*10));
+function drawBars(bw){
+ $("bars").innerHTML=bars.map(b=>{
+  let lo=b.lo,hi=b.hi,lab=lo.toFixed(2)+"–"+hi.toFixed(2);
+  if(b.us){lo=Math.max(0,bw*0.97);hi=Math.max(bw*1.03,lo+0.12);lab=isFinite(bw)?bw.toFixed(2):"–"}
+  const w=Math.max(X(hi)-X(lo),6);
+  return `<div class="bar"><div class="t">${b.t}<small>${b.n}</small></div><div class="track"><div class="rng${b.us?" us":""}" style="left:${Math.min(X(lo),94)}%;width:${w}%">${lab}</div></div></div>`;
+ }).join("");
+}
+const num=i=>parseFloat($(i).value);
+function calc(){
+ const mode=$("mode").value;
+ $("lFz").hidden=mode!=="plate";$("lFn").hidden=mode==="plate";
+ const th=num("th")*Math.PI/180,mass=num("mass");
+ const fz=mode==="plate"?num("fz"):num("fn")/Math.cos(th);
+ const fx=num("fx")||0,s=num("s"),a=num("a"),h=num("h"),r=num("r"),k=num("k")/100,csa=num("csa");
+ const d=(s-a)*Math.cos(th)+h*Math.sin(th);
+ const z=(s-a)*Math.sin(th)-h*Math.cos(th);
+ const M=(fz*d-fx*z)/100;
+ const F=M*k/(r/100);
+ const bw=F/(mass*9.81);
+ const sig=F/csa;
+ $("oF").textContent=isFinite(F)?Math.round(F)+" N":"–";
+ $("oBW").textContent=isFinite(bw)?bw.toFixed(2)+" BW":"–";
+ $("oS").textContent=isFinite(sig)?sig.toFixed(1)+" MPa":"–";
+ $("oM").textContent=isFinite(M)?M.toFixed(1)+" N·m":"–";
+ $("oD").textContent=isFinite(d)?d.toFixed(2)+" cm":"–";
+ $("eq").innerHTML=`d = (${s} − ${a})·cos${num("th")}° + ${h}·sin${num("th")}° = <b>${d.toFixed(2)} cm</b><br>`+
+  `M = ${fz.toFixed(0)} N × ${d.toFixed(2)} cm${fx?` − ${fx} N × (${z.toFixed(2)} cm)`:""} = <b>${M.toFixed(1)} N·m</b><br>`+
+  `F<sub>AT</sub> = ${M.toFixed(1)} × ${(k*100).toFixed(0)}% ÷ ${r} cm = <b>${Math.round(F)} N</b>`+
+  (M<0?`<br><span style="color:var(--acc)">COP 在踝中心后方，净力矩为背屈方向，跖屈肌无需发力，此公式不适用。</span>`:"")+
+  (mode!=="plate"?`<br>Fz = ${num("fn")} ÷ cos${num("th")}° = ${fz.toFixed(0)} N`:"");
+ draw(th,s,a,h,r,fz,fx,d);
+ drawBars(bw);
+}
+function draw(th,s,a,h,r,fz,fx,d){
+ const svg=$("svg"),K=13,O=[120,318];
+ const c=Math.cos(th),sn=Math.sin(th);
+ const P=(x,y)=>[O[0]+K*(x*c-y*sn),O[1]-K*(x*sn+y*c)];
+ const pt=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
+ const plate=[P(-5,0),P(30,0),P(30,-1.6),P(-5,-1.6)];
+ const wedge=[P(-5,-1.6),P(30,-1.6),[P(30,-1.6)[0],O[1]+K*1.6/c+4],[P(-5,-1.6)[0],O[1]+K*1.6/c+4]];
+ const A=P(a,h);
+ const lean=8*Math.PI/180,sd=[Math.sin(lean),-Math.cos(lean)],bk=[-Math.cos(lean),-Math.sin(lean)];
+ const Q=(u,v)=>[A[0]-bk[0]*u*K+sd[0]*v*K,A[1]-bk[1]*u*K+sd[1]*v*K];
+ const foot=[P(-1.2,1.5),P(0,0),P(24,0),P(25.5,1.2),P(22,2.6),P(15,5),Q(2.8,1),Q(1.8,5),Q(-1.6,5),Q(-3.2,0.5),P(-1,4.5)];
+ const shankTop=[A[0]+sd[0]*230,A[1]+sd[1]*230];
+ const R=r*K,T0=[A[0]+bk[0]*R+sd[0]*-10,A[1]+bk[1]*R+sd[1]*-10],T1=[A[0]+bk[0]*R+sd[0]*190,A[1]+bk[1]*R+sd[1]*190];
+ const foot0=[A[0]+bk[0]*R,A[1]+bk[1]*R];
+ const G=P(s,0),L=Math.min(Math.max(fz/4,40),170);
+ const ar=(x1,y1,x2,y2,col,w)=>{const an=Math.atan2(y2-y1,x2-x1),hl=11;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}"/><path d="M${x2},${y2} L${x2-hl*Math.cos(an-0.4)},${y2-hl*Math.sin(an-0.4)} L${x2-hl*Math.cos(an+0.4)},${y2-hl*Math.sin(an+0.4)}Z" fill="${col}"/>`};
+ const dimY=Math.min(G[1],A[1])+0;
+ const fxL=fx?Math.max(Math.min(fx/2,80),-80):0;
+ svg.innerHTML=`
+ <polygon points="${wedge.map(pt).join(" ")}" fill="var(--bone)" opacity=".55"/>
+ <polygon points="${plate.map(pt).join(" ")}" fill="var(--band)"/>
+ <text x="${P(26,-3)[0]}" y="${P(26,-3)[1]+14}" font-size="13" fill="var(--mut)" text-anchor="middle">测力斜板 θ</text>
+ <line x1="${shankTop[0]-14}" y1="${shankTop[1]}" x2="${A[0]-14*Math.cos(lean)}" y2="${A[1]-14*Math.sin(lean)}" stroke="var(--mut)" stroke-width="2"/>
+ <line x1="${shankTop[0]+18}" y1="${shankTop[1]}" x2="${A[0]+18*Math.cos(lean)}" y2="${A[1]+18*Math.sin(lean)}" stroke="var(--mut)" stroke-width="2"/>
+ <polygon points="${foot.map(pt).join(" ")}" fill="var(--panel)" stroke="var(--mut)" stroke-width="2" stroke-linejoin="round"/>
+ <line x1="${T0[0]}" y1="${T0[1]}" x2="${T1[0]}" y2="${T1[1]}" stroke="var(--tendon)" stroke-width="7" stroke-linecap="round"/>
+ ${ar(T0[0]+sd[0]*120,T0[1]+sd[1]*120,T0[0]+sd[0]*175,T0[1]+sd[1]*175,"var(--tendon)",3)}
+ <text x="${T1[0]-10}" y="${T1[1]+70}" font-size="14" fill="var(--ink)" text-anchor="end">跟腱 F<tspan baseline-shift="sub" font-size="10">AT</tspan></text>
+ <line x1="${A[0]}" y1="${A[1]}" x2="${foot0[0]}" y2="${foot0[1]}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <text x="${(A[0]+foot0[0])/2}" y="${(A[1]+foot0[1])/2-8}" font-size="14" fill="var(--ink)" text-anchor="middle">r</text>
+ <circle cx="${A[0]}" cy="${A[1]}" r="6" fill="var(--ink)"/>
+ <text x="${A[0]+12}" y="${A[1]-10}" font-size="14" fill="var(--ink)">踝关节中心</text>
+ <line x1="${A[0]}" y1="${A[1]}" x2="${A[0]}" y2="${G[1]-22}" stroke="var(--mut)" stroke-dasharray="3 3"/>
+ <line x1="${G[0]}" y1="${G[1]}" x2="${G[0]}" y2="${G[1]-26}" stroke="var(--mut)" stroke-dasharray="3 3"/>
+ ${ar(A[0],G[1]-22,G[0],G[1]-22,"var(--ink)",1.5)}
+ <text x="${(A[0]+G[0])/2}" y="${G[1]-30}" font-size="14" fill="var(--ink)" text-anchor="middle">d = ${d.toFixed(1)} cm</text>
+ ${ar(G[0],G[1]+L,G[0],G[1]+3,"var(--acc)",4)}
+ ${fx?ar(G[0]-(fxL>0?fxL:0),G[1]+6,G[0]+(fxL<0?fxL:0)+(fxL>0?0:0),G[1]+6,"var(--acc)",3):""}
+ <circle cx="${G[0]}" cy="${G[1]}" r="5" fill="var(--acc)"/>
+ <text x="${G[0]+10}" y="${G[1]+L*0.7}" font-size="14" fill="var(--acc)">F<tspan baseline-shift="sub" font-size="10">z</tspan> ${Math.round(fz)} N</text>
+ <text x="${G[0]+8}" y="${G[1]+22}" font-size="13" fill="var(--acc)">COP</text>`;
+ svg.setAttribute("viewBox",`0 ${Math.min(0,G[1]-40)} 560 ${Math.max(400,G[1]+L+20)-Math.min(0,G[1]-40)}`);
+}
+$("f").addEventListener("input",calc);
+$("f").addEventListener("change",calc);
+$("f").addEventListener("submit",e=>e.preventDefault());
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
